@@ -1,0 +1,27 @@
+{
+  "name": "SIKA STUDIO ACADEMY",
+  "short_name": "ACADEMY",
+  "description": "Formations pratiques en ligne : catalogue, programmes et ressources gratuites.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF6EA",
+  "theme_color": "#0B1F3A",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icons/academie-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/academie-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SIKA STUDIO PRO ACADEMY – Formations professionnelles en ligne</title>
+<meta name="description" content="Formations professionnelles en ligne : ChatGPT, Canva, marketing digital et plus. Programmes, modules, exercices et attestation.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--grey:#F3F5F8;--ink:#0B1F3A;--muted:#52627a;--navy:#0B1F3A;--teal:#0B7A6E;--tealL:#14B8A6;--orange:#C2500A;--line:#dfe5ee;--card:#fff;--ok:#0B7A6E;--warn:#8a5a00;--warnbg:#fff4d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.25;margin:0 0 10px;overflow-wrap:break-word}
+h1{font-size:1.8rem}h2{font-size:1.3rem;margin-top:26px}h3{font-size:1.05rem}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--tealL);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+.w{max-width:1000px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--navy);color:#fff;z-index:5}
+.bar{display:flex;align-items:center;gap:10px;min-height:58px;flex-wrap:wrap;padding:8px 18px}
+.brand{display:flex;align-items:center;gap:8px;font-family:Poppins,sans-serif;font-weight:700;color:#fff;text-decoration:none;margin-right:auto}
+.brand svg{flex:0 0 auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#dfe7f3;text-decoration:none;padding:10px 10px;border-radius:8px;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a.on{background:rgba(255,255,255,.12);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 8px 8px 0;background:var(--orange);color:#fff;border:0;border-radius:10px;padding:11px 18px;font:600 .95rem/1.3 Inter,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.hero{background:var(--navy);color:#fff;padding:48px 0 44px}
+.hero p{color:#cfd9e8;max-width:620px}
+.hero .btn.ghost{color:#fff;border-color:#4a6286}
+section.s{padding:34px 0}
+section.alt{background:var(--grey)}
+.grid{display:grid;gap:14px}
+@media(min-width:620px){.grid.g2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;min-width:0}
+.card p{color:var(--muted);margin:0 0 10px;font-size:.94rem}
+.card .row{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:.78rem;font-weight:600;color:var(--teal);margin-bottom:6px}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.b-ok{background:#d9f5ef;color:var(--ok)}
+.b-soon{background:var(--warnbg);color:var(--warn)}
+.price{font:700 1.15rem Poppins,sans-serif;margin:6px 0 4px}
+.small{font-size:.85rem;color:var(--muted)}
+.note{background:var(--grey);border-left:4px solid var(--tealL);padding:12px 14px;border-radius:8px;font-size:.92rem;color:var(--muted);margin:12px 0}
+.warn{background:var(--warnbg);border-left:4px solid #d9a400;padding:12px 14px;border-radius:8px;font-size:.92rem;color:#5b3f00;margin:12px 0}
+.steps{counter-reset:st;display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:st;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 56px;position:relative}
+.steps li::before{content:counter(st);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+input,textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.dl{display:grid;gap:8px;margin:10px 0}
+.dl a{display:flex;justify-content:space-between;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink);min-height:44px}
+.bar2{height:10px;background:#e6ecf3;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar2 span{display:block;height:100%;background:var(--teal);width:0}
+.mod{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.mod input{width:22px;min-height:22px;margin-top:4px;flex:0 0 22px}
+.mod label{font-weight:500;margin:0;flex:1}
+ul.clean{padding-left:18px;margin:8px 0}
+ul.clean li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--grey)}
+footer{background:var(--navy);color:#cfd9e8;padding:28px 0;font-size:.9rem}
+footer a{color:#cfd9e8}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#14B8A6;color:#06231f;border-radius:99px;padding:12px 16px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:4;min-height:44px;display:inline-flex;align-items:center}
+body{padding-bottom:84px}
+.hidden{display:none !important}
+#status{font-size:.9rem;color:var(--muted)}
+@media(max-width:620px){h1{font-size:1.55rem}.hero{padding:34px 0}}
+
+/* révision v4 : bouton WhatsApp compact sur mobile */
+.fab{display:inline-flex;align-items:center;gap:8px}
+@media(max-width:600px){.fab{width:54px;height:54px;padding:0;justify-content:center;border-radius:50%}.fab .lbl{display:none}}
+</style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B1F3A"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="icons/academie-192.png"><link rel="apple-touch-icon" href="icons/academie-192.png"></head>
+<body>
+<a class="skip" href="#app">Aller au contenu</a>
+<header><div class="w bar">
+<a class="brand" href="#accueil" aria-label="SIKA STUDIO PRO ACADEMY – accueil"><svg width="30" height="30" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#14B8A6"/><circle cx="26" cy="26" r="18" fill="none" stroke="#0B1F3A" stroke-width="2.5"/><text x="26" y="34" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="700" font-size="24" fill="#0B1F3A">A</text></svg>SIKA STUDIO PRO ACADEMY</a>
+<nav aria-label="Navigation principale" id="nav"></nav>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="w" id="foot"></div></footer>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Poser une question sur WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span class="lbl">Une question ? WhatsApp</span></a>
+
+<script>
+/* ===== CONFIGURATION (à modifier ici) ===== */
+const C={wa:"2290155921565",siteUrl:"https://claude.ai/artifact/1FWy8V37SjQ44vwBQdgyWw",email:""};
+/* Liens des ressources gratuites : remplacés après téléversement (voir guide). */
+const RES=[
+{id:"guide",t:"Guide de démarrage ChatGPT (gratuit)",d:"Installer, démarrer et utiliser ChatGPT en toute sécurité.",url:"ressources/guide-demarrage-chatgpt-gratuit.pdf"},
+{id:"idees",t:"5 idées de publications pour commerçants (gratuit)",d:"Cinq idées simples à publier cette semaine.",url:"ressources/fiche-5-idees-publications.pdf"}];
+
+/* ===== CATALOGUE ===== */
+const F=[
+{id:"chatgpt",t:"Maîtriser ChatGPT et l’intelligence artificielle",p:5000,w:3,s:"complete",
+ d:"Apprenez à utiliser ChatGPT pour rédiger, résumer, organiser et vérifier vos contenus, dans votre vie personnelle comme dans votre activité.",
+ pub:"Débutants, particuliers, indépendants et petits entrepreneurs.",
+ pre:"Un téléphone ou un ordinateur, une connexion internet et un compte ChatGPT gratuit.",
+ comp:["Écrire une demande efficace (rôle, contexte, tâche, format, contraintes)","Rédiger, corriger et reformuler des textes","Résumer et organiser une information","Vérifier une réponse avant de l’utiliser"],
+ mods:["Comprendre ChatGPT et démarrer","Écrire de bonnes demandes","Usages du quotidien","Usages professionnels et projet"],
+ docs:"Guide de démarrage, cours PDF par module, exercices avec corrigés, quiz, 20 fiches de demandes, projet final, grille d’évaluation et document de suivi.",
+ proj:"Kit de démarrage numérique : une fiche produit, 5 messages WhatsApp, 7 idées de publications et une note justifiant vos choix.",
+ eval:"Quiz par module, exercices, puis projet final noté sur 20. Validation à partir de 12 / 20.",
+ att:"Attestation nominative délivrée après validation des 4 modules, des 4 exercices et du projet final. Ce n’est ni un diplôme d’État ni une certification officielle."},
+{id:"canva",t:"Création de visuels professionnels avec Canva",p:3000,w:2,s:"complete",
+ d:"Créez des flyers, publications et statuts WhatsApp cohérents, à partir de modèles et d’éléments gratuits.",
+ pub:"Commerçants, indépendants, associations, étudiants.",
+ pre:"Un compte Canva gratuit et un ordinateur ou un téléphone.",
+ comp:["Choisir le bon format selon la destination","Construire une charte : couleurs, polices, hiérarchie","Intégrer des images et des éléments en respectant les droits","Exporter une série cohérente"],
+ mods:["Découverte de l’interface et choix du format","Typographie, couleurs et mise en page","Images, textes et éléments graphiques","Projet : visuels de lancement"],
+ docs:"Guide de démarrage, cours PDF par module, exercices avec corrigés, quiz, projet final, grille d’évaluation et document de suivi.",
+ proj:"Une série de trois visuels (publication 4:5, statut 9:16, flyer A5) avec une fiche de charte graphique.",
+ eval:"Quiz par module, exercices, puis projet final noté sur 20. Validation à partir de 12 / 20.",
+ att:"Attestation nominative délivrée après validation des 4 modules, des 4 exercices et du projet final. Ce n’est pas une certification officielle."},
+{id:"marketing",t:"Marketing digital et réseaux sociaux",p:7000,w:4,s:"complete",
+ d:"Définissez votre offre, planifiez vos publications, mesurez vos résultats et construisez un plan marketing sur 30 jours.",
+ pub:"Commerçants, indépendants et petites entreprises qui veulent gagner des clients par les réseaux sociaux.",
+ pre:"Une activité réelle ou fictive à promouvoir, et un compte sur au moins un réseau social.",
+ comp:["Définir un client type et une promesse vérifiable","Construire un calendrier de contenus","Fixer un objectif mesurable et suivre des indicateurs","Rédiger un plan marketing de 30 jours"],
+ mods:["Comprendre le client et formuler sa promesse","Contenus et calendrier éditorial","Publicité et mesure des résultats","Plan marketing de 30 jours"],
+ docs:"Guide de démarrage, cours PDF par module, exercices avec corrigés, quiz, projet final, grille d’évaluation et document de suivi.",
+ proj:"Un plan marketing d’une page et le calendrier de la première semaine.",
+ eval:"Quiz par module, exercices, puis projet final noté sur 20. Validation à partir de 12 / 20.",
+ att:"Attestation nominative délivrée après validation des 4 modules, des 4 exercices et du projet final. Ce n’est pas une certification officielle."},
+{id:"boutique",t:"Création et gestion d’une boutique en ligne",p:10000,w:4,s:"prep",d:"Choisir une solution de vente, présenter ses produits, encaisser en toute sécurité et gérer ses commandes.",mods:["Choisir sa solution de vente","Catalogue et fiches produits","Paiements et livraison","Gestion des commandes et du service client"]},
+{id:"video",t:"Montage vidéo professionnel sur téléphone",p:5000,w:3,s:"prep",d:"Tourner, monter et sous-titrer une vidéo courte pour les réseaux sociaux, avec un téléphone.",mods:["Cadrage et tournage","Montage","Sous-titres et musique libre de droits","Export pour les réseaux"]},
+{id:"sites",t:"Création de sites web sans programmation",p:12000,w:5,s:"prep",d:"Construire un site vitrine clair, rapide et adapté au téléphone, sans écrire de code.",mods:["Structure d’un site","Pages et navigation","Mobile et référencement de base","Mise en ligne et sécurité"]},
+{id:"community",t:"Community management professionnel",p:7000,w:4,s:"prep",d:"Animer une communauté, répondre aux messages, gérer les situations délicates et rendre compte.",mods:["Animer une communauté","Répondre aux messages et commentaires","Gérer les situations délicates","Reporting simple"]},
+{id:"creation",t:"Création d’entreprise et stratégie commerciale",p:6000,w:3,s:"prep",d:"Valider une idée, comprendre les démarches générales et construire une stratégie commerciale simple.",mods:["Idée et marché","Démarches générales (information, sans conseil juridique)","Stratégie commerciale","Plan d’action"]},
+{id:"bureautique",t:"Bureautique professionnelle : Word, Excel et PowerPoint",p:7000,w:4,s:"prep",d:"Produire des documents, des tableaux et des présentations claires avec les outils bureautiques courants.",mods:["Word : documents et mise en forme","Excel : tableaux et formules","PowerPoint : présentations","Projet professionnel"]},
+{id:"freelance",t:"Freelancing et travail à distance",p:5000,w:3,s:"prep",d:"Trouver vos premiers clients, proposer une offre, gérer un devis et organiser votre travail à distance.",mods:["Trouver ses premiers clients","Proposer une offre claire","Devis, paiement et relation client","Organiser son travail à distance"]}
+];
+const PROG=Object.fromEntries(F.filter(f=>f.s==="complete").map(f=>[f.id,f.mods.length]));
+const eur=n=>n.toLocaleString("fr-FR")+" FCFA";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wa=t=>`https://wa.me/${C.wa}?text=${encodeURIComponent(t)}`;
+const byId=id=>F.find(f=>f.id===id);
+
+/* ===== IDENTITÉ ET DROITS (plateforme) ===== */
+let db=null,user=null,uid=null,isAdmin=false,ready=false;
+async function boot(){
+  try{
+    if(window.claude&&window.claude.use){
+      db=await window.claude.use("db");
+      user=await window.claude.use("user");
+      if(user){uid=await user.id();isAdmin=!!(await user.canEdit());}
+    }
+  }catch(e){db=null;user=null;uid=null;isAdmin=false}
+  ready=true;
+  go();
+}
+const signedIn=()=>!!(db&&uid);
+const errText=e=>{const c=e&&e.code?e.code:"";if(c==="permission_denied")return"Action refusée : votre accès ne permet pas cette opération. Contactez l’équipe pour être ajouté comme contributeur.";return"Action impossible pour le moment"+(c?" ("+c+")":"")+". Réessayez ou écrivez-nous sur WhatsApp."};
+
+/* ===== RENDUS ===== */
+const NAV=[["accueil","Accueil"],["catalogue","Formations"],["ressources","Ressources gratuites"],["espace","Espace apprenant"],["contact","Contact"]];
+function renderNav(h){
+  const items=NAV.concat(isAdmin?[["admin","Administration"]]:[]);
+  document.getElementById("nav").innerHTML=items.map(([k,l])=>`<a href="#${k}" class="${h===k?"on":""}"${h===k?' aria-current="page"':""}>${l}</a>`).join("");
+}
+const card=f=>`<article class="card"><span class="tag">SIKA STUDIO ACADEMY</span>
+<span class="badge ${f.s==="complete"?"b-ok":"b-soon"}">${f.s==="complete"?"Formation complète":"Contenu en préparation"}</span>
+<h3>${esc(f.t)}</h3><p>${esc(f.d)}</p>
+<p class="small">${f.w} semaines · ${f.mods.length} modules</p>
+<div class="price">${f.p?eur(f.p):""}</div><p class="small">Prix de lancement proposé</p>
+<div class="row"><a class="btn ghost" href="#f-${f.id}">Voir le programme</a></div></article>`;
+
+function pHome(){return`<div class="hero"><div class="w">
+<h1>Apprenez à utiliser les outils qui font avancer votre activité.</h1>
+<p>Des formations pratiques, en ligne, avec des modules, des exercices corrigés et un projet final. Pensées pour les particuliers, les indépendants et les petits entrepreneurs.</p>
+<a class="btn" href="#catalogue">Voir les formations</a> <a class="btn ghost" href="#ressources">Ressources gratuites</a>
+</div></div>
+<section class="s">${"<div class='w'>"}<h2>Trois formations complètes pour démarrer</h2>
+<div class="grid g3">${F.filter(f=>f.s==="complete").map(card).join("")}</div>
+<p class="note">Les autres formations sont présentées avec leur programme prévu. Leur contenu sera publié progressivement : aucune n’est présentée comme disponible avant d’être complète.</p></div></section>
+<section class="s alt"><div class="w"><h2>Comment ça marche</h2>
+<ol class="steps">
+<li>Vous choisissez une formation et demandez l’accès depuis sa fiche.</li>
+<li>Nous confirmons avec vous les modalités de paiement, puis l’équipe valide votre accès après confirmation réelle du paiement.</li>
+<li>Vous suivez les modules, vous rendez les exercices et vous réalisez le projet final.</li>
+<li>Une attestation nominative est délivrée si les critères sont atteints.</li>
+</ol>
+<div class="warn">Paiement en ligne bientôt disponible. Pour l’instant, la demande et le paiement se font avec notre équipe. L’accès est ouvert après confirmation du paiement.</div>
+</div></section>`}
+
+function pCatalogue(){return`<section class="s"><div class="w"><h1>Catalogue des formations</h1>
+<p class="small">Prix proposés en FCFA pour le lancement. Ils pourront évoluer ; le prix affiché sur chaque fiche est celui qui s’applique à la demande.</p>
+<div class="grid g3">${F.map(card).join("")}</div></div></section>`}
+
+function pFiche(f){
+  const head=`<section class="s"><div class="w"><p class="small"><a href="#catalogue">Formations</a> › ${esc(f.t)}</p>
+<span class="badge ${f.s==="complete"?"b-ok":"b-soon"}">${f.s==="complete"?"Formation complète":"Contenu en préparation"}</span>
+<h1>${esc(f.t)}</h1><p>${esc(f.d)}</p>
+<div class="price">${f.p?eur(f.p):""}</div><p class="small">Prix de lancement proposé · ${f.w} semaines</p>`;
+  if(f.s!=="complete"){
+    return head+`<h2>Programme prévu</h2><ol class="clean">${f.mods.map(m=>`<li>${esc(m)}</li>`).join("")}</ol>
+<div class="warn">Cette formation est en préparation. Son contenu complet (cours, exercices, corrigés, projet final) n’est pas encore produit : elle ne peut donc pas être achetée pour le moment.</div>
+<p><a class="btn ghost" href="#catalogue">Retour au catalogue</a></p></div></section>`;
+  }
+  return head+`<h2>Public visé</h2><p>${esc(f.pub)}</p>
+<h2>Prérequis</h2><p>${esc(f.pre)}</p>
+<h2>Compétences acquises</h2><ul class="clean">${f.comp.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+<h2>Programme</h2><ol class="clean">${f.mods.map((m,i)=>`<li><strong>Module ${i+1} – ${esc(m)}</strong> : cours, objectifs, exemples, exercice avec corrigé, quiz.</li>`).join("")}</ol>
+<h2>Documents fournis</h2><p>${esc(f.docs)}</p>
+<h2>Projet final</h2><p>${esc(f.proj)}</p>
+<h2>Évaluation</h2><p>${esc(f.eval)}</p>
+<h2>Attestation</h2><p>${esc(f.att)}</p>
+<div class="warn">Les supports complets sont remis après confirmation du paiement. Pour l’instant, la remise se fait par WhatsApp ou par e-mail.</div>
+<div class="card" style="margin-top:14px"><h3>Demander l’accès</h3>
+<p class="small">Pour demander l’accès, vous devez être connecté à votre compte Claude et invité sur ce site. Sinon, écrivez-nous directement sur WhatsApp.</p>
+<label for="dn">Nom et prénom</label><input id="dn" autocomplete="name" maxlength="120">
+<label for="dw">Numéro WhatsApp</label><input id="dw" type="tel" autocomplete="tel" maxlength="30">
+<div class="row" style="margin-top:12px"><button class="btn" data-demande="${f.id}" ${signedIn()?"":"disabled"}>Envoyer ma demande</button>
+<a class="btn ghost" target="_blank" rel="noopener" href="${wa("Bonjour, je souhaite la formation : "+f.t+". Pouvez-vous me donner les modalités ?")}">Poser une question sur WhatsApp</a></div>
+<p id="dmsg" class="small" role="status"></p>
+${signedIn()?"":`<p class="small">Demande en ligne réservée aux personnes connectées. Vous pouvez aussi écrire ${C.email?`à <a href="mailto:${esc(C.email)}?subject=${encodeURIComponent("Demande d’accès : "+f.t)}">${esc(C.email)}</a> ou `:""}sur WhatsApp.</p>`}
+</div></div></section>`;
+}
+
+function pRessources(){return`<section class="s"><div class="w"><h1>Ressources gratuites</h1>
+<p>Des documents utiles, accessibles sans inscription, pour découvrir notre méthode.</p>
+<div class="dl">${RES.map(r=>r.url.startsWith("__")?`<div class="card"><h3>${esc(r.t)}</h3><p>${esc(r.d)}</p><p class="small">Document en cours de mise en ligne.</p></div>`:`<a href="${esc(r.url)}" target="_blank" rel="noopener"><span><strong>${esc(r.t)}</strong><br><span class="small">${esc(r.d)}</span></span><span>PDF ↓</span></a>`).join("")}</div>
+<div class="note">Les ressources gratuites ne donnent pas accès aux formations payantes. Elles présentent seulement la méthode et les premiers outils.</div></div></section>`}
+
+function pEspace(){
+  if(!ready)return`<section class="s"><div class="w"><h1>Espace apprenant</h1><p>Chargement de votre espace…</p></div></section>`;
+  if(!signedIn())return`<section class="s"><div class="w"><h1>Espace apprenant</h1>
+<div class="card"><h3>Connexion requise</h3><p>Cet espace est réservé aux apprenants invités. Connectez-vous à votre compte Claude. Si vous n’avez pas encore d’accès, faites une demande depuis la fiche d’une formation.</p>
+<a class="btn" href="#catalogue">Voir les formations</a></div>
+<p class="small">Si l’espace ne se charge pas, il est possible que vous ne soyez pas encore invité comme contributeur. Écrivez-nous sur WhatsApp.</p><div class="note">Pas encore de compte ? <a href="https://claude.ai" target="_blank" rel="noopener">Créez un compte Claude gratuit</a> avec votre e-mail ou Gmail, puis demandez l’accès à une formation.${C.email?` Vous pouvez aussi écrire à <a href="mailto:${esc(C.email)}">${esc(C.email)}</a>.`:""}</div></div></section>`;
+  return`<section class="s"><div class="w"><h1>Mon espace</h1>
+<p id="espaceMsg" class="small" role="status"></p><div id="espaceBody"><p>Chargement de votre progression…</p></div></div></section>`;
+}
+
+function pAdmin(){
+  if(!isAdmin)return`<section class="s"><div class="w"><h1>Administration</h1><p>Cette page est réservée à l’administrateur.</p></div></section>`;
+  return`<section class="s"><div class="w"><h1>Administration</h1>
+<p class="note">Les droits réels sont appliqués par la plateforme : cette page n’affiche que ce qui est permis. Les accès sont accordés manuellement, après confirmation réelle du paiement.</p>
+<h2>Demandes d’accès</h2><div id="admList"><p>Chargement…</p></div>
+<h2>Accès accordés</h2><p class="small">Un accès se retire depuis la liste des demandes, ligne « Retirer ».</p>
+</div></section>`;
+}
+
+function pContact(){return`<section class="s"><div class="w"><h1>Contact</h1>
+<p>Une question sur une formation ? Écrivez-nous sur WhatsApp, nous répondons pendant les horaires indiqués sur WhatsApp.</p>
+<p><a class="btn" target="_blank" rel="noopener" href="${wa("Bonjour SIKA STUDIO PRO ACADEMY, j’ai une question.")}">Écrire sur WhatsApp</a></p>
+${C.email?`<p>E-mail : <a href="mailto:${esc(C.email)}">${esc(C.email)}</a></p>`:'<p class="small">Contact : WhatsApp uniquement.</p>'}
+<p><a href="${esc(C.siteUrl)}" target="_blank" rel="noopener">Retour au site SIKA STUDIO PRO</a></p></div></section>`}
+
+/* ===== ESPACE APPRENANT : progression dans la base (données privées par apprenant) ===== */
+async function loadEspace(){
+  const box=document.getElementById("espaceBody");if(!box)return;
+  try{
+    const acc=await db.doc("acces/"+uid).get();
+    const formations=acc.exists&&acc.data().statut==="actif"?(acc.data().formations||[]):[];
+    if(!formations.length){
+      const dem=await db.doc("demandes/"+uid).get();
+      box.innerHTML=`<div class="card"><h3>Aucun accès actif</h3><p>${dem.exists?"Votre demande est enregistrée. L’équipe la traite après confirmation du paiement.":"Vous n’avez pas encore d’accès. Faites une demande depuis la fiche d’une formation."}</p><a class="btn ghost" href="#catalogue">Voir les formations</a></div>`;
+      return;
+    }
+    const prog=await db.doc("data/users/"+uid+"/progression").get();
+    const done=prog.exists&&prog.data().done?prog.data().done:{};
+    box.innerHTML=formations.filter(id=>PROG[id]).map(id=>{
+      const f=byId(id);const n=PROG[id];const k=Object.keys(done).filter(x=>x.startsWith(id+"-m")&&done[x]).length;
+      return`<div class="card" style="margin-bottom:14px"><h3>${esc(f.t)}</h3><p class="small">${k} / ${n} modules terminés</p>
+<div class="bar2"><span style="width:${Math.round(k/n*100)}%"></span></div>
+${f.mods.map((m,i)=>{const key=id+"-m"+(i+1);return`<div class="mod"><input type="checkbox" id="${key}" data-prog="${key}" ${done[key]?"checked":""}><label for="${key}">Module ${i+1} – ${esc(m)}</label></div>`}).join("")}
+</div>`}).join("")||`<p>Vos formations n’ont pas encore de contenu suivi en ligne.</p>`;
+    box.querySelectorAll("[data-prog]").forEach(el=>el.addEventListener("change",()=>saveProg(el)));
+  }catch(e){box.innerHTML=`<p class="warn">${esc(errText(e))}</p>`}
+}
+let progQueue=Promise.resolve();
+function saveProg(el){
+  const key=el.dataset.prog,val=el.checked;
+  progQueue=progQueue.then(async()=>{
+    const ref=db.doc("data/users/"+uid+"/progression");
+    const snap=await ref.get();
+    const done=snap.exists&&snap.data().done?{...snap.data().done}:{};
+    done[key]=val;
+    await ref.set({done,maj:new Date().toISOString()});
+    loadEspace();
+  }).catch(e=>{el.checked=!val;const m=document.getElementById("espaceMsg");if(m)m.textContent=errText(e)});
+}
+
+/* ===== DEMANDE D’ACCÈS ===== */
+async function demander(id){
+  const msg=document.getElementById("dmsg");
+  const nom=(document.getElementById("dn").value||"").trim(),tel=(document.getElementById("dw").value||"").trim();
+  if(!nom||!tel){msg.textContent="Indiquez votre nom et votre numéro WhatsApp.";return}
+  try{
+    const ref=db.doc("demandes/"+uid);
+    const snap=await ref.get();
+    const formations=snap.exists&&snap.data().formations?[...snap.data().formations]:[];
+    if(!formations.includes(id))formations.push(id);
+    await ref.set({nom,whatsapp:tel,formations,statut:"en attente",maj:new Date().toISOString()});
+    msg.textContent="Demande enregistrée. L’équipe vous contactera pour les modalités de paiement.";
+  }catch(e){msg.textContent=errText(e)}
+}
+
+/* ===== ADMINISTRATION ===== */
+async function loadAdmin(){
+  const box=document.getElementById("admList");if(!box)return;
+  try{
+    const snap=await db.collection("demandes").get();
+    if(!snap.docs.length){box.innerHTML="<p>Aucune demande pour le moment.</p>";return}
+    box.innerHTML=snap.docs.map(d=>{const x=d.data()||{};const fs=(x.formations||[]);return`<div class="card" style="margin-bottom:10px"><h3>${esc(x.nom||"Sans nom")}</h3>
+<p class="small">WhatsApp : ${esc(x.whatsapp||"-")} · Statut de la demande : ${esc(x.statut||"-")}</p>
+<p class="small">Formations : ${fs.map(f=>esc(byId(f)?byId(f).t:f)).join(" ; ")||"-"}</p>
+<div class="row">${fs.map(f=>`<button class="btn teal" data-accorder="${esc(d.id)}" data-f="${esc(f)}">Accorder : ${esc(byId(f)?byId(f).t:f)}</button>`).join("")}
+<button class="btn ghost" data-retirer="${esc(d.id)}">Retirer tous les accès</button>
+<button class="btn ghost" data-progress="${esc(d.id)}">Voir la progression</button></div>
+<p class="small" id="r-${esc(d.id)}" role="status"></p></div>`}).join("");
+  }catch(e){box.innerHTML=`<p class="warn">${esc(errText(e))}</p>`}
+}
+async function accorder(learner,f){
+  const ref=db.doc("acces/"+learner);const s=await ref.get();
+  const fs=s.exists&&s.data().formations?[...s.data().formations]:[];
+  if(!fs.includes(f))fs.push(f);
+  await ref.set({formations:fs,statut:"actif",accorde_le:new Date().toISOString()});
+}
+async function retirer(learner){await db.doc("acces/"+learner).set({formations:[],statut:"retiré",retire_le:new Date().toISOString()})}
+async function voirProgression(learner){
+  const s=await db.doc("data/users/"+learner+"/progression").get();
+  return s.exists&&s.data().done?Object.keys(s.data().done).filter(k=>s.data().done[k]).length:0;
+}
+
+/* ===== ROUTEUR ===== */
+function go(){
+  const h=(location.hash||"#accueil").slice(1);
+  let html,title="SIKA STUDIO ACADEMY",key=h;
+  if(h.startsWith("f-")&&byId(h.slice(2))){const f=byId(h.slice(2));html=pFiche(f);title=f.t}
+  else if(h==="catalogue"){html=pCatalogue();title="Formations"}
+  else if(h==="ressources"){html=pRessources();title="Ressources gratuites"}
+  else if(h==="espace"){html=pEspace();title="Espace apprenant"}
+  else if(h==="admin"){html=pAdmin();title="Administration"}
+  else if(h==="contact"){html=pContact();title="Contact"}
+  else{html=pHome();key="accueil"}
+  document.getElementById("app").innerHTML=html;
+  document.title=title+" – SIKA STUDIO ACADEMY";
+  renderNav(key);
+  if(h==="espace"&&signedIn())loadEspace();
+  if(h==="admin"&&isAdmin)loadAdmin();
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",async e=>{
+  const d=e.target.closest("[data-demande]");if(d){await demander(d.dataset.demande);return}
+  const a=e.target.closest("[data-accorder]");
+  if(a){const r=document.getElementById("r-"+a.dataset.accorder);try{await accorder(a.dataset.accorder,a.dataset.f);r.textContent="Accès accordé.";loadAdmin()}catch(err){r.textContent=errText(err)}return}
+  const r2=e.target.closest("[data-retirer]");
+  if(r2){const r=document.getElementById("r-"+r2.dataset.retirer);try{await retirer(r2.dataset.retirer);r.textContent="Accès retiré.";loadAdmin()}catch(err){r.textContent=errText(err)}return}
+  const p=e.target.closest("[data-progress]");
+  if(p){const r=document.getElementById("r-"+p.dataset.progress);try{const n=await voirProgression(p.dataset.progress);r.textContent=n+" module(s) terminé(s)."}catch(err){r.textContent=errText(err)}}
+});
+document.getElementById("foot").innerHTML=`<p><strong>SIKA STUDIO PRO ACADEMY</strong> · Formations professionnelles en ligne</p><p><a href="#contact">Contact</a> · <a href="${esc(C.siteUrl)}" target="_blank" rel="noopener">Site SIKA STUDIO</a>${C.email?` · <a href="mailto:${esc(C.email)}">${esc(C.email)}</a>`:""}</p><p class="small">Les attestations ne sont pas des diplômes d’État ni des certifications officielles.</p>`;
+document.getElementById("fab").href=wa("Bonjour SIKA STUDIO PRO ACADEMY, j’ai une question.");
+addEventListener("hashchange",go);
+go();
+boot();
+</script>
+<script>if("serviceWorker" in navigator){{window.addEventListener("load",function(){{navigator.serviceWorker.register("sw.js")}})}}</script></body>
+</html>
