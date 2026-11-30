@@ -1,0 +1,16 @@
+SIKA STUDIO PRO – fichiers prêts pour GitHub Pages
+
+CONTENU À PUBLIER
+- index.html, manifest.json, sw.js, icons/ : site principal
+- academy/ : application publique SIKA STUDIO ACADEMY
+
+IMPORTANT
+Ce paquet contient les applications web progressives statiques (PWA) issues de la V16. Il ne connecte pas les paiements. Les fonctions de base de données et de gestion des apprenants décrites dans le projet doivent être configurées séparément sur la plateforme prévue.
+
+PUBLICATION
+1. Créer un dépôt GitHub public nommé sika-studio-pro.
+2. Extraire ce ZIP sur le téléphone.
+3. Téléverser TOUS les fichiers et dossiers contenus dans ce paquet à la racine du dépôt (pas le dossier parent).
+4. Dans Settings > Pages, choisir Deploy from a branch, branch main, folder /(root), puis Save.
+5. Après publication, le site principal sera https://VOTRE-NOM.github.io/sika-studio-pro/
+6. L’Académie publique sera https://VOTRE-NOM.github.io/sika-studio-pro/academy/
