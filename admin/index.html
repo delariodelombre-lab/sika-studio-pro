@@ -4,1203 +4,446 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b32">
-<meta name="description" content="Espace sécurisé d'administration de SIKA STUDIO PRO.">
 <title>Administration | SIKA STUDIO PRO</title>
-
 <style>
-:root{
-  --navy:#101b32;
-  --navy2:#1b2d4b;
-  --gold:#d9ad58;
-  --bg:#f3f5f9;
-  --ink:#243047;
-  --muted:#6c778a;
-  --line:#e3e8ef;
-  --green:#16734e;
-  --red:#a33333;
-  --orange:#9a6412;
-  --white:#fff;
-  --shadow:0 8px 24px rgba(16,27,50,.06);
-}
+:root{--navy:#101b32;--navy2:#1b2d4b;--gold:#d9ad58;--bg:#f3f5f9;--ink:#17243a;--muted:#65738a;--line:#e1e6ef;--white:#fff;--green:#087a50;--red:#b42318;--orange:#9a5b00}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font:15px/1.55 Arial,Helvetica,sans-serif;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--navy);color:white;padding:18px 16px}
+.wrap{width:min(1100px,100% - 28px);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:1.25rem;margin:0;color:white}
+h2{font-size:1.15rem;margin:0 0 12px}
+p{margin:6px 0}
+.sub{color:#d4dbea;font-size:.92rem}
+main{padding:22px 0 48px}
+.panel,.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 14px #17243a08}
+.login{max-width:430px;margin:38px auto}
+label{display:block;font-weight:650;margin:12px 0 5px}
+input,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd3df;border-radius:9px;font:inherit;background:white;color:var(--ink)}
+button,.btn{border:0;border-radius:9px;padding:10px 15px;min-height:42px;font:650 .92rem system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.primary{background:var(--gold);color:#211a0c}
+.dark{background:var(--navy);color:white}
+.light{background:#edf1f6;color:var(--navy)}
+.danger{background:#feeceb;color:var(--red)}
 button:disabled{opacity:.55;cursor:not-allowed}
-header{
-  background:var(--navy);
-  color:var(--white);
-  padding:15px 4%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-.brand{
-  font-weight:900;
-  letter-spacing:.4px;
-}
-.brand b{color:var(--gold)}
-.header-link{
-  color:#fff;
-  text-decoration:none;
-  font-weight:700;
-  font-size:14px;
-}
-.header-link:hover{text-decoration:underline}
-.wrap{
-  width:min(1180px,94%);
-  margin:28px auto 50px;
-}
-.hero{
-  background:linear-gradient(120deg,var(--navy),#29456e);
-  color:#fff;
-  border-radius:17px;
-  padding:27px;
-  margin-bottom:20px;
-  box-shadow:var(--shadow);
-}
-.hero-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-.hero h1{
-  margin:0 0 5px;
-  font-size:clamp(25px,4vw,35px);
-}
-.hero p{
-  margin:0;
-  color:#e0e7f1;
-}
-.hero-tag{
-  border:1px solid rgba(255,255,255,.25);
-  color:#f7e4bd;
-  border-radius:30px;
-  padding:7px 12px;
-  font-size:12px;
-  font-weight:800;
-}
-.card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:21px;
-  box-shadow:var(--shadow);
-}
-.auth{
-  max-width:470px;
-  margin:45px auto;
-}
-.auth h2,.card h2{
-  margin:0 0 8px;
-  color:var(--navy);
-}
-.section-subtitle{
-  margin:0;
-  color:var(--muted);
-  font-size:13px;
-}
-label{
-  display:block;
-  font-weight:700;
-  margin:13px 0 6px;
-  font-size:14px;
-}
-input,select{
-  width:100%;
-  min-height:45px;
-  padding:11px 12px;
-  border:1px solid #cbd4e1;
-  border-radius:9px;
-  background:#fff;
-  color:var(--ink);
-  outline:none;
-}
-input:focus,select:focus{
-  border-color:#b58a3e;
-  box-shadow:0 0 0 3px rgba(217,173,88,.17);
-}
-button{
-  border:0;
-  border-radius:9px;
-  padding:11px 15px;
-  background:var(--gold);
-  color:var(--navy);
-  font-weight:800;
-  transition:transform .15s,opacity .15s;
-}
-button:not(:disabled):hover{transform:translateY(-1px)}
-.btn-dark{
-  background:var(--navy);
-  color:#fff;
-}
-.btn-light{
-  background:#eef1f6;
-  color:var(--navy);
-}
-.btn-small{
-  padding:8px 11px;
-  font-size:13px;
-}
-.full-button{
-  width:100%;
-  margin-top:18px;
-}
-.muted{
-  color:var(--muted);
-  font-size:13px;
-}
-.msg{
-  display:none;
-  padding:12px 14px;
-  border-radius:9px;
-  margin:13px 0;
-  background:#fff4d9;
-  color:#624b19;
-  overflow-wrap:anywhere;
-  font-size:14px;
-}
-.msg.show{display:block}
-.msg.error{background:#fff0f0;color:var(--red)}
-.msg.ok{background:#eaf7f0;color:var(--green)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row input,.row select{flex:1;min-width:170px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat small{color:var(--muted);display:block}
+.stat strong{font-size:1.7rem;display:block;margin-top:4px}
+.notice{padding:11px 13px;border-radius:9px;margin:12px 0;font-size:.92rem}
+.info{background:#edf4ff;color:#214a7c}
+.success{background:#e9f7ef;color:var(--green)}
+.error{background:#fff0ef;color:var(--red)}
+.warning{background:#fff6df;color:#765000}
 .hidden{display:none!important}
-.topline{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  flex-wrap:wrap;
-  margin:18px 0;
-}
-.admin-identity{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-.admin-icon{
-  width:43px;
-  height:43px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:#e9edf5;
-  color:var(--navy);
-  font-weight:900;
-  font-size:18px;
-}
-.admin-email{
-  font-weight:800;
-  overflow-wrap:anywhere;
-}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:15px;
-  margin:18px 0;
-}
-.stat{
-  position:relative;
-  overflow:hidden;
-  min-height:120px;
-}
-.stat:after{
-  content:"";
-  position:absolute;
-  right:-20px;
-  bottom:-35px;
-  width:100px;
-  height:100px;
-  border-radius:50%;
-  background:rgba(217,173,88,.10);
-}
-.stat-label{
-  display:block;
-  color:var(--muted);
-  font-size:13px;
-  font-weight:700;
-}
-.stat strong{
-  display:block;
-  margin-top:7px;
-  color:var(--navy);
-  font-size:32px;
-  line-height:1.2;
-}
-.stat-foot{
-  display:block;
-  margin-top:5px;
-  color:var(--muted);
-  font-size:12px;
-}
-.section-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-.section-head h2{margin:0}
-.filters{
-  display:grid;
-  grid-template-columns:minmax(0,2fr) minmax(190px,1fr);
-  gap:13px;
-  margin:18px 0 10px;
-}
-.filters label{margin-top:0}
-.results-info{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:13px 0;
-  color:var(--muted);
-  font-size:13px;
-}
-.table-wrap{
-  width:100%;
-  overflow-x:auto;
-  border:1px solid var(--line);
-  border-radius:11px;
-}
-table{
-  width:100%;
-  min-width:760px;
-  border-collapse:collapse;
-  background:#fff;
-}
-th,td{
-  text-align:left;
-  padding:13px 12px;
-  border-bottom:1px solid var(--line);
-  vertical-align:middle;
-}
-th{
-  background:#f7f8fb;
-  color:var(--muted);
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.05em;
-  white-space:nowrap;
-}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:#fafbfd}
-.member-name{
-  font-weight:800;
-  color:var(--navy);
-}
-.member-email{
-  overflow-wrap:anywhere;
-  font-size:13px;
-}
-.pill{
-  display:inline-block;
-  border-radius:30px;
-  padding:5px 10px;
-  font-size:11px;
-  font-weight:800;
-  white-space:nowrap;
-  background:#eef1f6;
-  color:#566174;
-}
-.pill.active{background:#e6f6ed;color:var(--green)}
-.pill.pending{background:#fff3d6;color:var(--orange)}
-.pill.expired{background:#fff0f0;color:var(--red)}
-.action-cell{white-space:nowrap}
-.empty{
-  text-align:center;
-  padding:30px 15px;
-  color:var(--muted);
-}
-.note{
-  border-left:4px solid var(--gold);
-  padding:12px 14px;
-  background:#fffaf0;
-  border-radius:6px;
-  color:#594a2d;
-  font-size:13px;
-  margin-top:18px;
-}
-.note strong{color:#493a1e}
-.footer{
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  padding:22px 10px 0;
-}
-.loading-dot{
-  display:inline-block;
-  width:7px;
-  height:7px;
-  margin-right:7px;
-  border-radius:50%;
-  background:var(--gold);
-}
-@media(max-width:760px){
-  .wrap{margin:17px auto 35px}
-  .hero{padding:21px}
-  .stats{grid-template-columns:1fr}
-  .stat{min-height:105px}
-  .card{padding:16px}
-  .filters{grid-template-columns:1fr}
-  header{padding:14px 4%}
-  .topline{align-items:flex-start}
-}
-@media(max-width:420px){
-  .header-link{font-size:12px}
-  .hero-tag{font-size:11px}
-  .admin-identity{align-items:flex-start}
-}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.82rem;color:var(--muted);background:#f8f9fb}
+td small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.status{display:inline-block;border-radius:20px;padding:4px 9px;font-size:.8rem;font-weight:700}
+.pending{background:#fff3d5;color:#805500}
+.active{background:#e3f6eb;color:#087a50}
+.expired,.cancelled{background:#f0f1f4;color:#5c6470}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{padding:8px 10px;min-height:36px;font-size:.82rem}
+footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.stat{padding:13px}.top{align-items:flex-start}.wrap{width:min(100% - 20px,1100px)}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="brand">SIKA STUDIO <b>PRO</b> · ADMINISTRATION</div>
-  <a class="header-link" href="../">← Retour à la boutique</a>
+  <div class="wrap top">
+    <div>
+      <h1>SIKA STUDIO PRO · ADMINISTRATION</h1>
+      <div class="sub">Gestion sécurisée des comptes et des adhésions</div>
+    </div>
+    <a class="btn light" href="../">← Retour au site</a>
+  </div>
 </header>
 
 <main class="wrap">
-
-  <section class="hero">
-    <div class="hero-top">
-      <div>
-        <h1>Espace d'administration</h1>
-        <p>Pilotez les comptes membres et les adhésions de SIKA STUDIO PRO.</p>
-      </div>
-      <span class="hero-tag">ESPACE PRIVÉ</span>
-    </div>
-  </section>
-
-  <div id="setup" class="msg show">
-    <span class="loading-dot"></span>
-    Vérification de la configuration…
-  </div>
-
-  <!-- CONNEXION -->
-  <section id="login" class="card auth hidden">
+  <section id="loginPanel" class="panel login">
     <h2>Connexion administrateur</h2>
-    <p class="section-subtitle">
-      Accès réservé aux comptes disposant des droits administrateur.
-    </p>
-
-    <div id="loginMsg" class="msg"></div>
-
+    <p class="sub" style="color:var(--muted)">Connectez-vous avec le compte administrateur autorisé.</p>
     <form id="loginForm">
       <label for="email">Adresse e-mail</label>
-      <input
-        id="email"
-        type="email"
-        autocomplete="username"
-        placeholder="Votre adresse e-mail"
-        required
-      >
-
+      <input id="email" type="email" autocomplete="username" required>
       <label for="password">Mot de passe</label>
-      <input
-        id="password"
-        type="password"
-        autocomplete="current-password"
-        placeholder="Votre mot de passe"
-        required
-      >
-
-      <button id="loginBtn" class="full-button" type="submit">
-        Se connecter
-      </button>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="row" style="margin-top:16px">
+        <button class="primary" id="loginButton" type="submit">Se connecter</button>
+      </div>
     </form>
-
-    <p class="muted" style="margin:15px 0 0">
-      Si votre compte n'est pas autorisé, l'accès au tableau de bord sera refusé.
-    </p>
+    <div id="loginMsg" class="notice hidden" role="status"></div>
   </section>
 
-  <!-- ACCÈS REFUSÉ -->
-  <section id="denied" class="card hidden">
-    <h2>Accès non autorisé</h2>
-    <p>
-      Votre compte est connecté, mais il ne possède pas les droits
-      administrateur nécessaires pour consulter cet espace.
-    </p>
-    <button id="deniedOut" class="btn-dark">Se déconnecter</button>
+  <section id="deniedPanel" class="panel login hidden">
+    <h2>Accès administrateur refusé</h2>
+    <div class="notice error">Le rôle administrateur n’a pas pu être confirmé. Aucun accès au tableau de bord n’a été accordé.</div>
+    <button class="dark" id="deniedLogout" type="button">Se déconnecter</button>
   </section>
 
-  <!-- TABLEAU DE BORD -->
   <section id="dashboard" class="hidden">
-
-    <div class="topline">
-      <div class="admin-identity">
-        <div class="admin-icon">A</div>
+    <div class="panel">
+      <div class="top">
         <div>
-          <div id="adminEmail" class="admin-email"></div>
-          <div class="muted">Session administrateur sécurisée</div>
+          <h2>Tableau de bord</h2>
+          <p id="adminEmail" class="sub" style="color:var(--muted)"></p>
+        </div>
+        <div class="row">
+          <button class="light" id="refreshButton" type="button">Actualiser</button>
+          <button class="dark" id="logoutButton" type="button">Déconnexion</button>
         </div>
       </div>
-      <button id="logout" class="btn-dark">Déconnexion</button>
+      <div id="dataMsg" class="notice hidden" role="status"></div>
     </div>
 
-    <!-- STATISTIQUES -->
     <div class="stats">
-
-      <article class="card stat">
-        <span class="stat-label">Comptes membres affichés</span>
-        <strong id="countMembers">—</strong>
-        <span class="stat-foot">Limite de consultation : 250 comptes</span>
-      </article>
-
-      <article class="card stat">
-        <span class="stat-label">Adhésions actives</span>
-        <strong id="countActive">—</strong>
-        <span class="stat-foot">Adhésions valides à ce jour</span>
-      </article>
-
-      <article class="card stat">
-        <span class="stat-label">Adhésions en attente</span>
-        <strong id="countPending">—</strong>
-        <span class="stat-foot">À vérifier avant toute activation</span>
-      </article>
-
+      <div class="stat"><small>Comptes membres</small><strong id="totalCount">0</strong></div>
+      <div class="stat"><small>Adhésions actives</small><strong id="activeCount">0</strong></div>
+      <div class="stat"><small>En attente</small><strong id="pendingCount">0</strong></div>
     </div>
 
-    <!-- GESTION DES MEMBRES -->
-    <section class="card">
-
-      <div class="section-head">
-        <div>
-          <h2>Gestion des membres</h2>
-          <p class="section-subtitle">
-            Consultez les comptes et suivez les adhésions.
-          </p>
-        </div>
-        <button id="refresh" class="btn-dark">Actualiser les données</button>
+    <section class="panel">
+      <h2>Gestion des membres</h2>
+      <div class="notice warning">Important : activez une adhésion uniquement après avoir vérifié la réception réelle des 2 000 FCFA. L’activation ouvre une période de 12 mois.</div>
+      <div class="row" style="margin:14px 0">
+        <input id="searchInput" type="search" placeholder="Rechercher par nom ou e-mail">
+        <select id="statusFilter" aria-label="Filtrer par statut">
+          <option value="all">Tous les statuts</option>
+          <option value="pending">En attente</option>
+          <option value="active">Active</option>
+          <option value="expired">Expirée</option>
+          <option value="cancelled">Annulée</option>
+          <option value="none">Sans adhésion</option>
+        </select>
       </div>
-
-      <div id="dataMsg" class="msg"></div>
-
-      <!-- RECHERCHE ET FILTRES -->
-      <div class="filters">
-
-        <div>
-          <label for="searchMember">Rechercher un membre</label>
-          <input
-            id="searchMember"
-            type="search"
-            placeholder="Nom ou adresse e-mail…"
-          >
-        </div>
-
-        <div>
-          <label for="statusFilter">Filtrer par statut</label>
-          <select id="statusFilter">
-            <option value="all">Tous les statuts</option>
-            <option value="active">Adhésions actives</option>
-            <option value="pending">En attente</option>
-            <option value="expired">Adhésions expirées</option>
-            <option value="none">Sans adhésion</option>
-          </select>
-        </div>
-
-      </div>
-
-      <div class="results-info">
-        <span id="resultsCount">Chargement des membres…</span>
-        <span id="lastUpdate">Dernière actualisation : —</span>
-      </div>
-
-      <!-- TABLEAU -->
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Nom du membre</th>
-              <th>Adresse e-mail</th>
-              <th>Statut</th>
-              <th>Fin d'adhésion</th>
-              <th>Gestion</th>
-            </tr>
-          </thead>
-
-          <tbody id="members">
-            <tr>
-              <td colspan="5" class="empty">
-                Chargement des données…
-              </td>
-            </tr>
-          </tbody>
+          <thead><tr><th>Membre</th><th>E-mail</th><th>Adhésion</th><th>Fin</th><th>Actions</th></tr></thead>
+          <tbody id="membersBody"><tr><td colspan="5">Chargement…</td></tr></tbody>
         </table>
       </div>
-
-      <div class="note">
-        <strong>Règle d'activation :</strong>
-        l'adhésion annuelle coûte 2 000 FCFA pour 12 mois.
-        Avant de cliquer sur « Activer 12 mois », vérifiez que le paiement
-        a réellement été reçu. Cette interface ne réalise aucun prélèvement
-        et ne confirme aucun paiement automatiquement.
-      </div>
-
+      <p id="memberCount" class="sub" style="color:var(--muted);margin-top:10px"></p>
     </section>
-
   </section>
+</main>
+<footer>SIKA STUDIO PRO · Administration</footer>
 
-  <footer class="footer">
-    SIKA STUDIO PRO · Administration · Gestion interne
-  </footer>
-
-</main><!-- BIBLIOTHÈQUE SUPABASE -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- CONFIGURATION EXISTANTE DU PROJET -->
 <script src="../assets/supabase-config.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(function(){
-
+(() => {
   'use strict';
 
   const $ = id => document.getElementById(id);
-
-  const elements = {
-    setup: $('setup'),
-    login: $('login'),
-    denied: $('denied'),
-    dashboard: $('dashboard'),
-    loginForm: $('loginForm'),
-    loginBtn: $('loginBtn'),
-    logout: $('logout'),
-    deniedOut: $('deniedOut'),
-    refresh: $('refresh'),
-    search: $('searchMember'),
-    filter: $('statusFilter'),
-    members: $('members')
+  const show = id => $(id).classList.remove('hidden');
+  const hide = id => $(id).classList.add('hidden');
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+  const formatDate = value => {
+    if (!value) return '—';
+    const d = new Date(value + (String(value).length === 10 ? 'T00:00:00' : ''));
+    return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('fr-FR');
   };
 
-  function show(id){
-    $(id).classList.remove('hidden');
-  }
-
-  function hide(id){
-    $(id).classList.add('hidden');
-  }
-
-  function displayMessage(id,text,type){
-    const box = $(id);
-    box.textContent = text;
-    box.className = 'msg show' + (type ? ' ' + type : '');
-  }
-
-  function clearMessage(id){
-    $(id).textContent = '';
-    $(id).className = 'msg';
-  }
-
-  function setLoginVisible(){
-    hide('dashboard');
-    hide('denied');
-    show('login');
-  }
-
-  // Vérification de la configuration
-  const supabaseUrl = window.SIKA_SUPABASE_URL;
-  const supabaseKey = window.SIKA_SUPABASE_PUBLISHABLE_KEY;
-
-  if(
-    !supabaseUrl ||
-    !supabaseKey ||
-    !window.supabase ||
-    supabaseUrl.includes('VOTRE') ||
-    supabaseKey.includes('VOTRE')
-  ){
-    displayMessage(
-      'setup',
-      'Configuration Supabase introuvable ou incomplète. Vérifiez le fichier assets/supabase-config.js.',
-      'error'
-    );
-    return;
-  }
-
-  // Connexion au projet Supabase
-  const db = window.supabase.createClient(
-    supabaseUrl,
-    supabaseKey
-  );
-
-  hide('setup');
-
+  let db = null;
+  let currentUser = null;
   let allMembers = [];
-  let currentAdminId = null;
-  let authOperation = 0;
-  let loadingMembers = false;
+  let authCheck = 0;
 
-  // Date locale au format AAAA-MM-JJ
-  function localDateString(date){
-    const year = date.getFullYear();
-    const month = String(date.getMonth()+1).padStart(2,'0');
-    const day = String(date.getDate()).padStart(2,'0');
-
-    return year+'-'+month+'-'+day;
+  function message(id, text, type='info') {
+    const el = $(id);
+    el.textContent = text;
+    el.className = 'notice ' + type;
+    show(id);
+  }
+  function clearMessage(id) {
+    hide(id);
+    $(id).textContent = '';
+  }
+  function statusLabel(status) {
+    const labels = {pending:'En attente',active:'Active',expired:'Expirée',cancelled:'Annulée'};
+    return labels[status] || 'Sans adhésion';
+  }
+  function statusClass(status) {
+    return ['pending','active','expired','cancelled'].includes(status) ? status : 'none';
   }
 
-  // Lecture correcte des dates sans décalage de fuseau horaire
-  function parseDateOnly(value){
-    if(!value) return null;
-
-    const parts = String(value).slice(0,10).split('-');
-
-    if(parts.length !== 3) return null;
-
-    const year = Number(parts[0]);
-    const month = Number(parts[1]);
-    const day = Number(parts[2]);
-
-    if(!year || !month || !day) return null;
-
-    const date = new Date(year,month-1,day);
-
-    if(
-      date.getFullYear() !== year ||
-      date.getMonth() !== month-1 ||
-      date.getDate() !== day
-    ){
-      return null;
+  function initializeSupabase() {
+    if (!window.supabase || !window.SIKA_SUPABASE_URL || !window.SIKA_SUPABASE_PUBLISHABLE_KEY) {
+      throw new Error('Configuration Supabase introuvable. Vérifiez assets/supabase-config.js.');
     }
-
-    return date;
-  }
-
-  function formatDate(value){
-    const date = parseDateOnly(value);
-
-    if(!date) return '—';
-
-    return date.toLocaleDateString('fr-FR');
-  }
-
-  function isCurrentMembership(member){
-    if(member.membership_status !== 'active') return false;
-
-    const endDate = parseDateOnly(member.end_date);
-
-    if(!endDate) return false;
-
-    const today = new Date();
-    today.setHours(0,0,0,0);
-
-    return endDate >= today;
-  }
-
-  function getStatus(member){
-    const status = member.membership_status;
-
-    if(!status) return 'none';
-
-    if(status === 'active'){
-      return isCurrentMembership(member) ? 'active' : 'expired';
-    }
-
-    if(status === 'expired') return 'expired';
-
-    if(status === 'pending') return 'pending';
-
-    return 'none';
-  }
-
-  function statusLabel(status){
-    const labels = {
-      active:'Active',
-      pending:'En attente',
-      expired:'Expirée',
-      none:'Sans adhésion'
-    };
-
-    return labels[status] || 'Non défini';
-  }
-
-  function createCell(text,className){
-    const cell = document.createElement('td');
-    cell.textContent = text;
-
-    if(className) cell.className = className;
-
-    return cell;
-  }
-
-  // Affichage des membres et application des filtres
-  function renderMembers(){
-
-    const search = $('searchMember').value.trim().toLowerCase();
-    const filter = $('statusFilter').value;
-
-    const filteredMembers = allMembers.filter(member => {
-
-      const name = (member.full_name || '').toLowerCase();
-      const email = (member.email || '').toLowerCase();
-
-      const matchesSearch =
-        !search ||
-        name.includes(search) ||
-        email.includes(search);
-
-      const matchesFilter =
-        filter === 'all' ||
-        getStatus(member) === filter;
-
-      return matchesSearch && matchesFilter;
-
-    });
-
-    const body = $('members');
-    body.replaceChildren();
-
-    $('resultsCount').textContent =
-      filteredMembers.length +
-      ' résultat(s) sur ' +
-      allMembers.length +
-      ' compte(s) chargé(s)';
-
-    if(filteredMembers.length === 0){
-
-      const row = document.createElement('tr');
-      const cell = document.createElement('td');
-
-      cell.colSpan = 5;
-      cell.className = 'empty';
-      cell.textContent =
-        'Aucun membre ne correspond aux critères sélectionnés.';
-
-      row.appendChild(cell);
-      body.appendChild(row);
-
-      return;
-    }
-
-    filteredMembers.forEach(member => {
-
-      const row = document.createElement('tr');
-      const status = getStatus(member);
-
-      // Nom
-      const nameCell = createCell(
-        member.full_name || 'Nom non renseigné',
-        'member-name'
-      );
-      row.appendChild(nameCell);
-
-      // E-mail
-      const emailCell = createCell(
-        member.email || 'Adresse non renseignée',
-        'member-email'
-      );
-      row.appendChild(emailCell);
-
-      // Statut
-      const statusCell = document.createElement('td');
-      const badge = document.createElement('span');
-
-      badge.className = 'pill ' + status;
-      badge.textContent = statusLabel(status);
-
-      statusCell.appendChild(badge);
-      row.appendChild(statusCell);
-
-      // Date de fin
-      row.appendChild(
-        createCell(formatDate(member.end_date))
-      );
-
-      // Action
-      const actionCell = document.createElement('td');
-      actionCell.className = 'action-cell';
-
-      const button = document.createElement('button');
-      button.className = 'btn-small';
-
-      if(status === 'active'){
-        button.textContent = 'Déjà active';
-        button.disabled = true;
-        button.classList.add('btn-light');
-      }else{
-        button.textContent = 'Activer 12 mois';
-        button.classList.add('btn-dark');
-
-        button.addEventListener('click',function(){
-          activateMembership(member,button);
-        });
-      }
-
-      actionCell.appendChild(button);
-      row.appendChild(actionCell);
-
-      body.appendChild(row);
-
-    });
-
-  }
-
-  // Calcul des statistiques
-  function updateStatistics(){
-
-    $('countMembers').textContent = allMembers.length;
-
-    $('countActive').textContent =
-      allMembers.filter(member => getStatus(member) === 'active').length;
-
-    $('countPending').textContent =
-      allMembers.filter(member => getStatus(member) === 'pending').length;
-
-  }
-
-  // Chargement des données depuis la vue d'administration
-  async function loadMembers(){
-
-    if(loadingMembers) return;
-
-    loadingMembers = true;
-    $('refresh').disabled = true;
-
-    displayMessage(
-      'dataMsg',
-      'Chargement des données des membres…'
+    db = window.supabase.createClient(
+      window.SIKA_SUPABASE_URL,
+      window.SIKA_SUPABASE_PUBLISHABLE_KEY,
+      {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
     );
-
-    try{
-
-      const {data,error} = await db
-        .from('admin_members_overview')
-        .select('*')
-        .order('created_at',{ascending:false})
-        .limit(250);
-
-      if(error){
-        throw error;
-      }
-
-      allMembers = data || [];
-
-      updateStatistics();
-      renderMembers();
-
-      $('lastUpdate').textContent =
-        'Dernière actualisation : ' +
-        new Date().toLocaleTimeString('fr-FR',{
-          hour:'2-digit',
-          minute:'2-digit'
-        });
-
-      clearMessage('dataMsg');
-
-    }catch(error){
-
-      displayMessage(
-        'dataMsg',
-        'Impossible de charger les membres : ' +
-        (error.message || 'Erreur inconnue.'),
-        'error'
-      );
-
-      $('members').replaceChildren();
-
-      const row = document.createElement('tr');
-      const cell = document.createElement('td');
-
-      cell.colSpan = 5;
-      cell.className = 'empty';
-      cell.textContent = 'Les données ne sont pas disponibles.';
-
-      row.appendChild(cell);
-      $('members').appendChild(row);
-
-    }finally{
-
-      loadingMembers = false;
-      $('refresh').disabled = false;
-
-    }
-
   }
 
-  // Activation manuelle d'une adhésion
-  async function activateMembership(member,button){
+  async function denyAccess() {
+    currentUser = null;
+    allMembers = [];
+    hide('dashboard');
+    hide('loginPanel');
+    show('deniedPanel');
+  }
 
-    if(!member.user_id){
-      displayMessage(
-        'dataMsg',
-        'Activation impossible : identifiant du membre introuvable.',
-        'error'
-      );
+  async function enterDashboard(session) {
+    const attempt = ++authCheck;
+    if (!session || !session.user) {
+      currentUser = null;
+      hide('dashboard');
+      hide('deniedPanel');
+      show('loginPanel');
       return;
     }
 
-    const memberEmail = member.email || 'ce membre';
-
-    const confirmed = window.confirm(
-      'ATTENTION — Vérification du paiement\n\n' +
-      'Avez-vous réellement reçu et vérifié le paiement de 2 000 FCFA pour ' +
-      memberEmail +
-      ' ?\n\n' +
-      'En confirmant, une adhésion de 12 mois sera enregistrée.\n\n' +
-      'Ne confirmez pas si le paiement n’a pas été reçu.'
-    );
-
-    if(!confirmed) return;
-
-    button.disabled = true;
-    button.textContent = 'Activation…';
-
-    try{
-
-      const startDate = new Date();
-      const endDate = new Date(startDate);
-
-      endDate.setFullYear(endDate.getFullYear()+1);
-
-      const {error} = await db
-        .from('memberships')
-        .insert({
-          user_id:member.user_id,
-          status:'active',
-          start_date:localDateString(startDate),
-          end_date:localDateString(endDate),
-          amount_fcfa:2000
-        });
-
-      if(error){
-        throw error;
-      }
-
-      displayMessage(
-        'dataMsg',
-        'Adhésion enregistrée pour ' +
-        memberEmail +
-        '. Actualisation des données…',
-        'ok'
-      );
-
-      await loadMembers();
-
-      displayMessage(
-        'dataMsg',
-        'L’adhésion de ' +
-        memberEmail +
-        ' a été activée. Vérifiez le nouveau statut dans le tableau.',
-        'ok'
-      );
-
-    }catch(error){
-
-      displayMessage(
-        'dataMsg',
-        'Activation impossible : ' +
-        (error.message || 'Une erreur est survenue.'),
-        'error'
-      );
-
-      button.disabled = false;
-      button.textContent = 'Activer 12 mois';
-
-    }
-
-  }
-
-  // Vérification du rôle administrateur dans le profil
-  async function enterDashboard(session){
-
-    if(!session || !session.user){
-      setLoginVisible();
-      return;
-    }
-
-    const operation = ++authOperation;
-
-    hide('login');
-    hide('denied');
+    hide('loginPanel');
+    hide('deniedPanel');
     hide('dashboard');
 
-    $('adminEmail').textContent = session.user.email || '';
-
-    try{
-
+    try {
       const {data:profile,error} = await db
         .from('profiles')
-        .select('role')
-        .eq('id',session.user.id)
+        .select('id,role,email')
+        .eq('id', session.user.id)
         .maybeSingle();
 
-      if(operation !== authOperation) return;
-
-      if(error || !profile || profile.role !== 'admin'){
-        currentAdminId = null;
-        show('denied');
-        return;
+      if (attempt !== authCheck) return;
+      if (error) throw error;
+      if (!profile || profile.role !== 'admin') {
+        await denyAccess();        return;
       }
 
-      currentAdminId = session.user.id;
-
+      currentUser = session.user;
+      $('adminEmail').textContent = profile.email || session.user.email || '';
       show('dashboard');
-
       await loadMembers();
-
-    }catch(error){
-
-      if(operation !== authOperation) return;
-
-      displayMessage(
-        'dataMsg',
-        'Vérification administrateur impossible : ' +
-        (error.message || 'Erreur inconnue.'),
-        'error'
-      );
-
-      show('dashboard');
-
+    } catch (error) {
+      if (attempt !== authCheck) return;
+      console.error('Vérification administrateur échouée:', error);
+      await denyAccess();
     }
-
   }
 
-  // Déconnexion
-  async function signOut(){
+  async function loadMembers() {
+    clearMessage('dataMsg');
+    $('membersBody').innerHTML = '<tr><td colspan="5">Chargement des membres…</td></tr>';
 
-    const {error} = await db.auth.signOut();
+    try {
+      const {data,error} = await db
+        .from('admin_members_overview')
+        .select('user_id,full_name,email,created_at,membership_status,start_date,end_date')
+        .order('created_at',{ascending:false})
+        .limit(500);
 
-    if(error){
-      displayMessage(
-        'loginMsg',
-        'Déconnexion impossible : ' + error.message,
-        'error'
-      );
+      if (error) throw error;
+      allMembers = data || [];
+      updateStatistics();
+      renderMembers();
+      if (!allMembers.length) message('dataMsg','Aucun membre trouvé.','info');
+    } catch (error) {
+      console.error(error);
+      $('membersBody').innerHTML = '<tr><td colspan="5">Impossible de charger les membres.</td></tr>';
+      message('dataMsg','Erreur de chargement : ' + (error.message || 'vérifiez les droits RLS et la vue admin_members_overview.'),'error');
+    }
+  }
+
+  function updateStatistics() {
+    $('totalCount').textContent = allMembers.length;
+    $('activeCount').textContent = allMembers.filter(m => m.membership_status === 'active').length;
+    $('pendingCount').textContent = allMembers.filter(m => m.membership_status === 'pending').length;
+  }
+
+  function renderMembers() {
+    const term = $('searchInput').value.trim().toLocaleLowerCase('fr');
+    const filter = $('statusFilter').value;
+    const rows = allMembers.filter(m => {
+      const name = String(m.full_name || '').toLocaleLowerCase('fr');
+      const email = String(m.email || '').toLocaleLowerCase('fr');
+      const matchesText = !term || name.includes(term) || email.includes(term);
+      const status = m.membership_status || 'none';
+      return matchesText && (filter === 'all' || status === filter);
+    });
+
+    $('memberCount').textContent = rows.length + ' membre(s) affiché(s) sur ' + allMembers.length + '.';
+    if (!rows.length) {
+      $('membersBody').innerHTML = '<tr><td colspan="5">Aucun résultat.</td></tr>';
       return;
     }
 
-    currentAdminId = null;
-    allMembers = [];
-
-    setLoginVisible();
-
+    $('membersBody').innerHTML = rows.map(m => {
+      const name = String(m.full_name || '').trim();
+      const status = m.membership_status || 'none';
+      const safeId = esc(m.user_id);
+      return `<tr>
+        <td><strong>${esc(name || 'Nom non renseigné')}</strong><small>Inscription : ${formatDate(m.created_at)}</small></td>
+        <td>${esc(m.email || '—')}</td>
+        <td><span class="status ${statusClass(status)}">${statusLabel(status)}</span></td>
+        <td>${formatDate(m.end_date)}</td>
+        <td><div class="actions">
+          <button class="light" type="button" data-edit="${safeId}">Modifier le nom</button>
+          <button class="primary" type="button" data-activate="${safeId}" ${status === 'active' ? 'disabled' : ''}>Activer 12 mois</button>
+        </div></td>
+      </tr>`;
+    }).join('');
   }
 
-  // Formulaire de connexion
-  $('loginForm').addEventListener('submit',async function(event){
+  async function editMemberName(userId) {
+    const member = allMembers.find(m => m.user_id === userId);
+    if (!member) return;
+    const newName = window.prompt('Nom complet du membre :', member.full_name || '');
+    if (newName === null) return;
+    const cleanName = newName.trim();
+    if (!cleanName) {
+      message('dataMsg','Le nom ne peut pas être vide.','error');
+      return;
+    }
+    if (cleanName.length > 120) {
+      message('dataMsg','Le nom est trop long (120 caractères maximum).','error');
+      return;
+    }
 
-    event.preventDefault();
+    try {
+      const {error} = await db
+        .from('profiles')
+        .update({full_name:cleanName,updated_at:new Date().toISOString()})
+        .eq('id',userId);
+      if (error) throw error;
+      message('dataMsg','Nom du membre mis à jour.','success');
+      await loadMembers();
+    } catch (error) {
+      console.error(error);
+      message('dataMsg','Modification impossible : ' + (error.message || 'vérifiez les autorisations.'),'error');
+    }
+  }
 
-    $('loginBtn').disabled = true;
+  function addMonths(date, months) {
+    const result = new Date(date);
+    const day = result.getDate();
+    result.setMonth(result.getMonth() + months);
+    if (result.getDate() < day) result.setDate(0);
+    return result;
+  }
+  function dateOnly(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth()+1).padStart(2,'0');
+    const d = String(date.getDate()).padStart(2,'0');
+    return `${y}-${m}-${d}`;
+  }
 
-    displayMessage(
-      'loginMsg',
-      'Connexion en cours…'
+  async function activateMember(userId) {
+    const member = allMembers.find(m => m.user_id === userId);
+    if (!member) return;
+
+    const confirmed = window.confirm(
+      'Confirmez-vous avoir vérifié la réception réelle des 2 000 FCFA pour ' +
+      (member.full_name || member.email || 'ce membre') +
+      ' ?\n\nOK = paiement reçu et vérifié.\nAnnuler = ne rien modifier.'
     );
+    if (!confirmed) return;
 
-    try{
+    const today = new Date();
+    const end = addMonths(today,12);
+    end.setDate(end.getDate()-1);
 
+    try {
+      const {error} = await db.from('memberships').insert({
+        user_id:userId,
+        status:'active',
+        start_date:dateOnly(today),
+        end_date:dateOnly(end),
+        amount_fcfa:2000,
+        activated_by:currentUser.id
+      });
+      if (error) throw error;
+      message('dataMsg','Adhésion activée pour 12 mois après confirmation.','success');
+      await loadMembers();
+    } catch (error) {
+      console.error(error);
+      message('dataMsg','Activation impossible : ' + (error.message || 'vérifiez les autorisations Supabase.'),'error');
+    }
+  }
+
+  $('loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    clearMessage('loginMsg');
+    const button = $('loginButton');
+    button.disabled = true;
+    button.textContent = 'Connexion…';
+    try {
       const {error} = await db.auth.signInWithPassword({
         email:$('email').value.trim(),
         password:$('password').value
       });
-
-      if(error){
-        throw error;
-      }
-
-      clearMessage('loginMsg');
-
-      // La connexion est prise en charge par l'écouteur
-      // onAuthStateChange ci-dessous.
-
-    }catch(error){
-
-      displayMessage(
-        'loginMsg',
-        'Connexion impossible : ' +
-        (error.message || 'Vérifiez vos identifiants.'),
-        'error'
-      );
-
-    }finally{
-
-      $('loginBtn').disabled = false;
-
+      if (error) throw error;
+      const {data} = await db.auth.getSession();
+      await enterDashboard(data.session);
+    } catch (error) {
+      message('loginMsg','Connexion impossible : ' + (error.message || 'vérifiez vos identifiants.'),'error');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Se connecter';
     }
-
   });
 
-  // Boutons et filtres
-  $('logout').addEventListener('click',signOut);
-  $('deniedOut').addEventListener('click',signOut);
-  $('refresh').addEventListener('click',loadMembers);
+  async function logout() {
+    authCheck++;
+    try { await db.auth.signOut(); } catch(e) { console.error(e); }
+    currentUser = null;
+    allMembers = [];
+    hide('dashboard');
+    hide('deniedPanel');
+    show('loginPanel');
+    clearMessage('loginMsg');
+  }
 
-  $('searchMember').addEventListener('input',renderMembers);
+  $('logoutButton').addEventListener('click',logout);
+  $('deniedLogout').addEventListener('click',logout);
+  $('refreshButton').addEventListener('click',loadMembers);
+  $('searchInput').addEventListener('input',renderMembers);
   $('statusFilter').addEventListener('change',renderMembers);
 
-  // Écoute des changements d'authentification
-  // INITIAL_SESSION est géré par getSession() ci-dessous.
-  db.auth.onAuthStateChange(function(event,session){
-
-    if(event === 'SIGNED_OUT'){
-
-      authOperation++;
-      currentAdminId = null;
-      allMembers = [];
-
-      hide('dashboard');
-      hide('denied');
-      show('login');
-
-    }else if(event === 'SIGNED_IN' && session){
-
-      // Décaler le traitement après le retour de l'événement
-      // afin d'éviter de lancer une requête Supabase dans le callback.
-      window.setTimeout(function(){
-        enterDashboard(session);
-      },0);
-
-    }
-
+  $('membersBody').addEventListener('click',event => {
+    const editButton = event.target.closest('[data-edit]');
+    const activateButton = event.target.closest('[data-activate]');
+    if (editButton) editMemberName(editButton.dataset.edit);
+    if (activateButton && !activateButton.disabled) activateMember(activateButton.dataset.activate);
   });
 
-  // Vérification de la session déjà ouverte
-  db.auth.getSession().then(function(result){
-
-    if(result.error){
-      displayMessage(
-        'loginMsg',
-        'Impossible de vérifier la session : ' +
-        result.error.message,
-        'error'
-      );
-      show('login');
-      return;
-    }
-
-    if(result.data.session){
-      enterDashboard(result.data.session);
-    }else{
-      show('login');
-    }
-
-  }).catch(function(error){
-
-    displayMessage(
-      'loginMsg',
-      'Erreur de vérification de session : ' +
-      (error.message || 'Erreur inconnue.'),
-      'error'
-    );
-
-    show('login');
-
-  });
-
+  try {
+    initializeSupabase();
+    db.auth.onAuthStateChange((event,session) => {
+      if (event === 'SIGNED_OUT') {
+        authCheck++;
+        currentUser = null;
+        allMembers = [];
+        hide('dashboard');
+        hide('deniedPanel');
+        show('loginPanel');
+      } else if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') {
+        setTimeout(() => enterDashboard(session),0);
+      }
+    });
+    db.auth.getSession().then(({data,error}) => {
+      if (error) throw error;
+      enterDashboard(data.session);
+    }).catch(error => {
+      console.error(error);
+      message('loginMsg','Impossible de vérifier la session : ' + (error.message || 'erreur Supabase.'),'error');
+      show('loginPanel');
+    });
+  } catch (error) {
+    console.error(error);
+    message('loginMsg',error.message || 'Erreur de configuration Supabase.','error');
+    show('loginPanel');
+  }
 })();
 </script>
-
 </body>
 </html>
