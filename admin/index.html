@@ -217,7 +217,8 @@ footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
       if (attempt !== authCheck) return;
       if (error) throw error;
       if (!profile || profile.role !== 'admin') {
-        await denyAccess();        return;
+        await denyAccess();
+        return;
       }
 
       currentUser = session.user;
@@ -293,33 +294,47 @@ footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
       </tr>`;
     }).join('');
   }
-
-  async function editMemberName(userId) {
+    async function editMemberName(userId) {
     const member = allMembers.find(m => m.user_id === userId);
     if (!member) return;
-    const newName = window.prompt('Nom complet du membre :', member.full_name || '');
+
+    const newName = window.prompt(
+      'Nom complet du membre :',
+      member.full_name || ''
+    );
+
     if (newName === null) return;
+
     const cleanName = newName.trim();
-    if (!cleanName) {
-      message('dataMsg','Le nom ne peut pas être vide.','error');
+
+    if (cleanName.length < 2) {
+      message('dataMsg','Le nom doit contenir au moins 2 caractères.','error');
       return;
     }
+
     if (cleanName.length > 120) {
       message('dataMsg','Le nom est trop long (120 caractères maximum).','error');
       return;
     }
 
     try {
-      const {error} = await db
-        .from('profiles')
-        .update({full_name:cleanName,updated_at:new Date().toISOString()})
-        .eq('id',userId);
+      const {error} = await db.rpc('admin_update_member_name', {
+        p_user_id: userId,
+        p_full_name: cleanName
+      });
+
       if (error) throw error;
-      message('dataMsg','Nom du membre mis à jour.','success');
+
+      message('dataMsg','Nom du membre mis à jour avec succès.','success');
       await loadMembers();
+
     } catch (error) {
-      console.error(error);
-      message('dataMsg','Modification impossible : ' + (error.message || 'vérifiez les autorisations.'),'error');
+      console.error('Modification du nom impossible :', error);
+      message(
+        'dataMsg',
+        'Modification impossible : ' + (error.message || 'vérifiez les autorisations Supabase.'),
+        'error'
+      );
     }
   }
 
@@ -330,6 +345,7 @@ footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
     if (result.getDate() < day) result.setDate(0);
     return result;
   }
+
   function dateOnly(date) {
     const y = date.getFullYear();
     const m = String(date.getMonth()+1).padStart(2,'0');
@@ -346,6 +362,7 @@ footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
       (member.full_name || member.email || 'ce membre') +
       ' ?\n\nOK = paiement reçu et vérifié.\nAnnuler = ne rien modifier.'
     );
+
     if (!confirmed) return;
 
     const today = new Date();
@@ -361,31 +378,47 @@ footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
         amount_fcfa:2000,
         activated_by:currentUser.id
       });
+
       if (error) throw error;
+
       message('dataMsg','Adhésion activée pour 12 mois après confirmation.','success');
       await loadMembers();
+
     } catch (error) {
       console.error(error);
-      message('dataMsg','Activation impossible : ' + (error.message || 'vérifiez les autorisations Supabase.'),'error');
+      message(
+        'dataMsg',
+        'Activation impossible : ' + (error.message || 'vérifiez les autorisations Supabase.'),
+        'error'
+      );
     }
   }
 
   $('loginForm').addEventListener('submit', async event => {
     event.preventDefault();
     clearMessage('loginMsg');
+
     const button = $('loginButton');
     button.disabled = true;
     button.textContent = 'Connexion…';
+
     try {
       const {error} = await db.auth.signInWithPassword({
         email:$('email').value.trim(),
         password:$('password').value
       });
+
       if (error) throw error;
+
       const {data} = await db.auth.getSession();
       await enterDashboard(data.session);
+
     } catch (error) {
-      message('loginMsg','Connexion impossible : ' + (error.message || 'vérifiez vos identifiants.'),'error');
+      message(
+        'loginMsg',
+        'Connexion impossible : ' + (error.message || 'vérifiez vos identifiants.'),
+        'error'
+      );
     } finally {
       button.disabled = false;
       button.textContent = 'Se connecter';
@@ -394,9 +427,16 @@ footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
 
   async function logout() {
     authCheck++;
-    try { await db.auth.signOut(); } catch(e) { console.error(e); }
+
+    try {
+      await db.auth.signOut();
+    } catch(e) {
+      console.error(e);
+    }
+
     currentUser = null;
     allMembers = [];
+
     hide('dashboard');
     hide('deniedPanel');
     show('loginPanel');
@@ -412,12 +452,19 @@ footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
   $('membersBody').addEventListener('click',event => {
     const editButton = event.target.closest('[data-edit]');
     const activateButton = event.target.closest('[data-activate]');
-    if (editButton) editMemberName(editButton.dataset.edit);
-    if (activateButton && !activateButton.disabled) activateMember(activateButton.dataset.activate);
+
+    if (editButton) {
+      editMemberName(editButton.dataset.edit);
+    }
+
+    if (activateButton && !activateButton.disabled) {
+      activateMember(activateButton.dataset.activate);
+    }
   });
 
   try {
     initializeSupabase();
+
     db.auth.onAuthStateChange((event,session) => {
       if (event === 'SIGNED_OUT') {
         authCheck++;
@@ -426,23 +473,40 @@ footer{text-align:center;color:var(--muted);font-size:.83rem;padding:18px}
         hide('dashboard');
         hide('deniedPanel');
         show('loginPanel');
-      } else if (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') {
+
+      } else if (
+        event === 'SIGNED_IN' ||
+        event === 'INITIAL_SESSION' ||
+        event === 'TOKEN_REFRESHED'
+      ) {
         setTimeout(() => enterDashboard(session),0);
       }
     });
+
     db.auth.getSession().then(({data,error}) => {
       if (error) throw error;
       enterDashboard(data.session);
+
     }).catch(error => {
       console.error(error);
-      message('loginMsg','Impossible de vérifier la session : ' + (error.message || 'erreur Supabase.'),'error');
+      message(
+        'loginMsg',
+        'Impossible de vérifier la session : ' + (error.message || 'erreur Supabase.'),
+        'error'
+      );
       show('loginPanel');
     });
+
   } catch (error) {
     console.error(error);
-    message('loginMsg',error.message || 'Erreur de configuration Supabase.','error');
+    message(
+      'loginMsg',
+      error.message || 'Erreur de configuration Supabase.',
+      'error'
+    );
     show('loginPanel');
   }
+
 })();
 </script>
 </body>
