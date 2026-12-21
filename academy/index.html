@@ -2,521 +2,870 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
 <title>SIKA STUDIO PRO ACADEMY</title>
-<meta name="description" content="Formations pratiques et espace apprenant SIKA STUDIO PRO.">
-<meta name="theme-color" content="#0B1F3A">
-<style>
-:root{--navy:#0B1F3A;--teal:#0B7A6E;--gold:#D99A28;--bg:#F5F7FA;--ink:#17243A;--muted:#64748b;--line:#dce3ec;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px Arial,sans-serif;line-height:1.6}
-header{background:var(--navy);color:white;padding:16px}
-.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:19px;font-weight:bold;color:white;text-decoration:none}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;padding:8px 10px;border-radius:7px}
-nav a:hover{background:#ffffff22}
-main{max-width:1100px;margin:25px auto;padding:0 15px;min-height:65vh}
-.hero{background:var(--navy);color:white;padding:35px 25px;border-radius:15px;margin-bottom:22px}
-.hero h1{font-size:30px;margin-top:0}
-.hero p{max-width:700px;color:#e0e8f3}
-h1,h2,h3{line-height:1.3}
-h2{color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
-.card h3{margin-top:0;color:var(--navy)}
-.muted{color:var(--muted);font-size:14px}
-.price{font-weight:bold;color:var(--teal);font-size:19px}
-button,.btn{display:inline-block;border:0;border-radius:8px;background:var(--teal);color:white;padding:11px 16px;font-weight:bold;text-decoration:none;cursor:pointer;margin:5px 5px 5px 0}
-button.secondary,.btn.secondary{background:var(--navy)}
-button.gold{background:var(--gold);color:#17243A}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:5px 0 12px;font:inherit;background:white}
-label{font-weight:bold;font-size:14px}
-.form{max-width:520px}
-.notice{padding:12px;border-radius:8px;background:#e8f3f1;margin:12px 0}
-.warning{padding:12px;border-radius:8px;background:#fff2d6;margin:12px 0}
-.error{padding:12px;border-radius:8px;background:#ffe8e8;color:#8b1d1d;margin:12px 0}
-.hidden{display:none!important}
-.badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#e8f3f1;color:#087365;font-size:12px}
-hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-footer{background:var(--navy);color:white;padding:25px;text-align:center;margin-top:35px}
-footer a{color:#fff}
-.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--teal);width:0}
-.small{font-size:13px;color:var(--muted)}
-@media(max-width:600px){.hero h1{font-size:24px}nav a{font-size:13px;padding:7px}}
-</style>
-</head>
-<body>
-<header>
-<div class="top">
-<a class="brand" href="#accueil">SIKA STUDIO PRO ACADEMY</a>
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#catalogue">Formations</a>
-<a href="#ressources">Ressources</a>
-<a href="#compte">Mon compte</a>
-<a href="#contact">Contact</a>
-</nav>
-</div>
-</header>
-
-<main id="app">
-<div class="card">Chargement de SIKA STUDIO PRO ACADEMY…</div>
-</main>
-
-<footer>
-<strong>SIKA STUDIO PRO ACADEMY</strong>
-<p>Apprendre, progresser et construire son avenir professionnel.</p>
-<p><a href="#contact">Nous contacter</a></p>
-<p class="small">Les attestations délivrées ne sont pas des diplômes d’État.</p>
-</footer>
+<meta name="description" content="Formez-vous, développez vos compétences et faites avancer vos projets avec SIKA STUDIO PRO ACADEMY.">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../assets/supabase-config.js"></script>
-<script>
-"use strict";
 
-/* CONFIGURATION SUPABASE */
-const SUPABASE_URL=window.SIKA_SUPABASE_URL;
-const SUPABASE_KEY=window.SIKA_SUPABASE_PUBLISHABLE_KEY;
-
-if(!SUPABASE_URL||!SUPABASE_KEY){
- document.getElementById("app").innerHTML=
- '<div class="error">Configuration Supabase introuvable. Vérifiez assets/supabase-config.js.</div>';
- throw new Error("Configuration Supabase absente");
-}
-
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const WA="2290155921565";
-let currentUser=null;
-let currentProfile=null;
-let adminMode=false;
-
-const COURSES=[
-{id:"chatgpt",title:"Maîtriser ChatGPT et l’intelligence artificielle",price:5000,description:"Apprendre à utiliser ChatGPT pour rédiger, organiser et développer ses activités."},
-{id:"canva",title:"Création de visuels professionnels avec Canva",price:3000,description:"Créer des affiches, flyers et publications professionnelles."},
-{id:"marketing",title:"Marketing digital et réseaux sociaux",price:7000,description:"Développer sa visibilité et attirer des clients sur Internet."},
-{id:"boutique",title:"Création et gestion d’une boutique en ligne",price:10000,description:"Découvrir les bases de la vente en ligne."},
-{id:"video",title:"Montage vidéo professionnel sur téléphone",price:5000,description:"Créer des vidéos courtes et professionnelles."},
-{id:"sites",title:"Création de sites web sans programmation",price:12000,description:"Construire et publier un site web vitrine."},
-{id:"community",title:"Community management professionnel",price:7000,description:"Gérer une communauté et les réseaux sociaux."},
-{id:"creation",title:"Création d’entreprise et stratégie commerciale",price:6000,description:"Structurer une idée et préparer son activité."},
-{id:"bureautique",title:"Bureautique professionnelle",price:7000,description:"Word, Excel et PowerPoint pour le travail."},
-{id:"freelance",title:"Freelancing et travail à distance",price:5000,description:"Préparer ses offres et trouver ses premiers clients."}
-];
-
-const FREE_RESOURCES=[
-{title:"Guide de démarrage ChatGPT",file:"guide-demarrage-chatgpt-gratuit.pdf",description:"Un guide pratique pour débuter avec ChatGPT."},
-{title:"5 idées de publications pour commerçants",file:"fiche-5-idees-publications.pdf",description:"Des idées simples pour communiquer sur son activité."}
-];
-
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=value=>Number(value||0).toLocaleString("fr-FR")+" FCFA";
-const message=(text,type="notice")=>'<div class="'+type+'">'+esc(text)+'</div>';
-
-async function refreshUser(){
- const {data,error}=await db.auth.getSession();
- if(error)throw error;
- currentUser=data.session?.user||null;
- currentProfile=null;
- adminMode=false;
- if(currentUser){
-  const {data:p,error:e}=await db.from("profiles")
-   .select("*").eq("id",currentUser.id).maybeSingle();
-  if(e)throw e;
-  currentProfile=p;
-  adminMode=p?.role==="admin";
- }
-}
-
-function homePage(){
- return `<section class="hero">
- <h1>Bienvenue à SIKA STUDIO PRO ACADEMY</h1>
- <p>Développez vos compétences grâce à des formations pratiques, accessibles et orientées vers les résultats.</p>
- <a class="btn" href="#catalogue">Découvrir les formations</a>
- <a class="btn secondary" href="#compte">Mon espace apprenant</a>
- </section>
- <div class="grid">
- <div class="card"><h3>Formations pratiques</h3><p>Des programmes conçus pour apprendre des compétences utiles.</p></div>
- <div class="card"><h3>Ressources gratuites</h3><p>Des documents pour commencer à apprendre dès maintenant.</p></div>
- <div class="card"><h3>Suivi personnel</h3><p>Retrouvez vos demandes, vos inscriptions et votre progression.</p></div>
- </div>
- <div class="warning">La création de compte est gratuite. Les formations payantes sont accessibles après confirmation du paiement et validation de votre inscription.</div>`;
-}
-
-function cataloguePage(){
- return `<h1>Catalogue des formations</h1>
- <p class="muted">Les prix sont indiqués en FCFA. Une demande ne constitue pas une confirmation de paiement.</p>
- <div class="grid">${COURSES.map(c=>`
- <article class="card">
- <span class="badge">Formation SIKA ACADEMY</span>
- <h3>${esc(c.title)}</h3>
- <p>${esc(c.description)}</p>
- <p class="price">${money(c.price)}</p>
- <button onclick="requestCourse('${c.id}')">Demander l’accès</button>
- </article>`).join("")}</div>`;
-}
-
-function resourcesPage(){
- return `<h1>Ressources gratuites</h1>
- <p>Ces documents sont accessibles sans adhésion annuelle.</p>
- <div class="grid">${FREE_RESOURCES.map(r=>`
- <div class="card">
- <h3>${esc(r.title)}</h3><p>${esc(r.description)}</p>
- <a class="btn" href="${esc(r.file)}" target="_blank" rel="noopener">Ouvrir le PDF</a>
- </div>`).join("")}</div>`;
-}
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIKA STUDIO PRO ACADEMY</title>
-<meta name="description" content="Formations pratiques et espace apprenant SIKA STUDIO PRO.">
-<meta name="theme-color" content="#0B1F3A">
 <style>
-:root{--navy:#0B1F3A;--teal:#0B7A6E;--gold:#D99A28;--bg:#F5F7FA;--ink:#17243A;--muted:#64748b;--line:#dce3ec;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px Arial,sans-serif;line-height:1.6}
-header{background:var(--navy);color:white;padding:16px}
-.top{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:19px;font-weight:bold;color:white;text-decoration:none}
-nav{display:flex;gap:7px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;padding:8px 10px;border-radius:7px}
-nav a:hover{background:#ffffff22}
-main{max-width:1100px;margin:25px auto;padding:0 15px;min-height:65vh}
-.hero{background:var(--navy);color:white;padding:35px 25px;border-radius:15px;margin-bottom:22px}
-.hero h1{font-size:30px;margin-top:0}
-.hero p{max-width:700px;color:#e0e8f3}
-h1,h2,h3{line-height:1.3}
-h2{color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
-.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
-.card h3{margin-top:0;color:var(--navy)}
-.muted{color:var(--muted);font-size:14px}
-.price{font-weight:bold;color:var(--teal);font-size:19px}
-button,.btn{display:inline-block;border:0;border-radius:8px;background:var(--teal);color:white;padding:11px 16px;font-weight:bold;text-decoration:none;cursor:pointer;margin:5px 5px 5px 0}
-button.secondary,.btn.secondary{background:var(--navy)}
-button.gold{background:var(--gold);color:#17243A}
-button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:5px 0 12px;font:inherit;background:white}
-label{font-weight:bold;font-size:14px}
-.form{max-width:520px}
-.notice{padding:12px;border-radius:8px;background:#e8f3f1;margin:12px 0}
-.warning{padding:12px;border-radius:8px;background:#fff2d6;margin:12px 0}
-.error{padding:12px;border-radius:8px;background:#ffe8e8;color:#8b1d1d;margin:12px 0}
-.hidden{display:none!important}
-.badge{display:inline-block;padding:4px 9px;border-radius:20px;background:#e8f3f1;color:#087365;font-size:12px}
-hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-footer{background:var(--navy);color:white;padding:25px;text-align:center;margin-top:35px}
-footer a{color:#fff}
-.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}
-.progress span{display:block;height:100%;background:var(--teal);width:0}
-.small{font-size:13px;color:var(--muted)}
-@media(max-width:600px){.hero h1{font-size:24px}nav a{font-size:13px;padding:7px}}
+:root {
+  --bg:#101827;
+  --panel:#182438;
+  --gold:#e5b84b;
+  --text:#f4f5f7;
+  --muted:#aeb9ca;
+  --green:#22c55e;
+  --red:#ef4444;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+header {
+  background:#0b1220;
+  padding:18px 5%;
+  border-bottom:1px solid #344155;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.logo {
+  color:var(--gold);
+  font-size:21px;
+  font-weight:bold;
+}
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+nav a {
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover {color:var(--gold)}
+main {
+  width:min(1100px,92%);
+  margin:30px auto;
+}
+.hero {
+  padding:45px 25px;
+  text-align:center;
+  background:linear-gradient(135deg,#1d3049,#111827);
+  border:1px solid #344155;
+  border-radius:16px;
+}
+h1,h2,h3 {line-height:1.25}
+h1 {color:var(--gold);font-size:clamp(27px,5vw,42px)}
+h2 {color:var(--gold)}
+p {color:var(--muted)}
+.card {
+  background:var(--panel);
+  border:1px solid #344155;
+  border-radius:13px;
+  padding:20px;
+  margin:18px 0;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+button,.button {
+  display:inline-block;
+  border:0;
+  border-radius:8px;
+  padding:12px 17px;
+  background:var(--gold);
+  color:#111827;
+  font-weight:bold;
+  cursor:pointer;
+  text-decoration:none;
+  margin:5px 3px;
+}
+button:hover,.button:hover {opacity:.88}
+button.secondary {
+  background:#344155;
+  color:white;
+}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  margin:6px 0 14px;
+  border:1px solid #475569;
+  border-radius:8px;
+  background:#0f172a;
+  color:white;
+}
+label {display:block;font-weight:bold;font-size:14px}
+.small {font-size:13px;color:var(--muted)}
+.notice {
+  padding:13px;
+  border-radius:8px;
+  background:#26364b;
+  margin:12px 0;
+}
+.success {border-left:4px solid var(--green)}
+.error {border-left:4px solid var(--red)}
+.hidden {display:none!important}
+.badge {
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:20px;
+  background:#344155;
+  font-size:12px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+  background:#0b1220;
+  color:var(--muted);
+}
+@media(max-width:600px) {
+  header {justify-content:center}
+  nav {justify-content:center}
+}
 </style>
 </head>
+
 <body>
 <header>
-<div class="top">
-<a class="brand" href="#accueil">SIKA STUDIO PRO ACADEMY</a>
-<nav>
-<a href="#accueil">Accueil</a>
-<a href="#catalogue">Formations</a>
-<a href="#ressources">Ressources</a>
-<a href="#compte">Mon compte</a>
-<a href="#contact">Contact</a>
-</nav>
-</div>
+  <div class="logo">SIKA STUDIO PRO</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#catalogue">Formations</a>
+    <a href="#ressources">Ressources gratuites</a>
+    <a href="#compte">Mon compte</a>
+    <a href="#contact">Contact</a>
+    <a href="#admin" id="adminNav" class="hidden">Administration</a>
+  </nav>
 </header>
 
 <main id="app">
-<div class="card">Chargement de SIKA STUDIO PRO ACADEMY…</div>
+  <section class="hero">
+    <h1>SIKA STUDIO PRO ACADEMY</h1>
+    <p>Apprenez, développez vos compétences et construisez votre avenir.</p>
+    <a class="button" href="#catalogue">Découvrir les formations</a>
+    <a class="button" href="#compte">Créer mon compte</a>
+  </section>
+  <div id="pageContent"></div>
 </main>
 
 <footer>
-<strong>SIKA STUDIO PRO ACADEMY</strong>
-<p>Apprendre, progresser et construire son avenir professionnel.</p>
-<p><a href="#contact">Nous contacter</a></p>
-<p class="small">Les attestations délivrées ne sont pas des diplômes d’État.</p>
+  <p>© SIKA STUDIO PRO — Tous droits réservés.</p>
+  <p>Une plateforme de formation et d'accompagnement.</p>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../assets/supabase-config.js"></script>
 <script>
 "use strict";
 
-/* CONFIGURATION SUPABASE */
-const SUPABASE_URL=window.SIKA_SUPABASE_URL;
-const SUPABASE_KEY=window.SIKA_SUPABASE_PUBLISHABLE_KEY;
+const SUPABASE_URL = window.SIKA_SUPABASE_URL;
+const SUPABASE_KEY = window.SIKA_SUPABASE_PUBLISHABLE_KEY;
 
-if(!SUPABASE_URL||!SUPABASE_KEY){
- document.getElementById("app").innerHTML=
- '<div class="error">Configuration Supabase introuvable. Vérifiez assets/supabase-config.js.</div>';
- throw new Error("Configuration Supabase absente");
-}
+let db = null;
+let currentUser = null;
+let currentProfile = null;
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const WA="2290155921565";
-let currentUser=null;
-let currentProfile=null;
-let adminMode=false;
+const pageContent = document.getElementById("pageContent");
 
-const COURSES=[
-{id:"chatgpt",title:"Maîtriser ChatGPT et l’intelligence artificielle",price:5000,description:"Apprendre à utiliser ChatGPT pour rédiger, organiser et développer ses activités."},
-{id:"canva",title:"Création de visuels professionnels avec Canva",price:3000,description:"Créer des affiches, flyers et publications professionnelles."},
-{id:"marketing",title:"Marketing digital et réseaux sociaux",price:7000,description:"Développer sa visibilité et attirer des clients sur Internet."},
-{id:"boutique",title:"Création et gestion d’une boutique en ligne",price:10000,description:"Découvrir les bases de la vente en ligne."},
-{id:"video",title:"Montage vidéo professionnel sur téléphone",price:5000,description:"Créer des vidéos courtes et professionnelles."},
-{id:"sites",title:"Création de sites web sans programmation",price:12000,description:"Construire et publier un site web vitrine."},
-{id:"community",title:"Community management professionnel",price:7000,description:"Gérer une communauté et les réseaux sociaux."},
-{id:"creation",title:"Création d’entreprise et stratégie commerciale",price:6000,description:"Structurer une idée et préparer son activité."},
-{id:"bureautique",title:"Bureautique professionnelle",price:7000,description:"Word, Excel et PowerPoint pour le travail."},
-{id:"freelance",title:"Freelancing et travail à distance",price:5000,description:"Préparer ses offres et trouver ses premiers clients."}
-];
-
-const FREE_RESOURCES=[
-{title:"Guide de démarrage ChatGPT",file:"guide-demarrage-chatgpt-gratuit.pdf",description:"Un guide pratique pour débuter avec ChatGPT."},
-{title:"5 idées de publications pour commerçants",file:"fiche-5-idees-publications.pdf",description:"Des idées simples pour communiquer sur son activité."}
-];
-
-const $=id=>document.getElementById(id);
-const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=value=>Number(value||0).toLocaleString("fr-FR")+" FCFA";
-const message=(text,type="notice")=>'<div class="'+type+'">'+esc(text)+'</div>';
-
-async function refreshUser(){
- const {data,error}=await db.auth.getSession();
- if(error)throw error;
- currentUser=data.session?.user||null;
- currentProfile=null;
- adminMode=false;
- if(currentUser){
-  const {data:p,error:e}=await db.from("profiles")
-   .select("*").eq("id",currentUser.id).maybeSingle();
-  if(e)throw e;
-  currentProfile=p;
-  adminMode=p?.role==="admin";
- }
-}
-
-function homePage(){
- return `<section class="hero">
- <h1>Bienvenue à SIKA STUDIO PRO ACADEMY</h1>
- <p>Développez vos compétences grâce à des formations pratiques, accessibles et orientées vers les résultats.</p>
- <a class="btn" href="#catalogue">Découvrir les formations</a>
- <a class="btn secondary" href="#compte">Mon espace apprenant</a>
- </section>
- <div class="grid">
- <div class="card"><h3>Formations pratiques</h3><p>Des programmes conçus pour apprendre des compétences utiles.</p></div>
- <div class="card"><h3>Ressources gratuites</h3><p>Des documents pour commencer à apprendre dès maintenant.</p></div>
- <div class="card"><h3>Suivi personnel</h3><p>Retrouvez vos demandes, vos inscriptions et votre progression.</p></div>
- </div>
- <div class="warning">La création de compte est gratuite. Les formations payantes sont accessibles après confirmation du paiement et validation de votre inscription.</div>`;
-}
-
-function cataloguePage(){
- return `<h1>Catalogue des formations</h1>
- <p class="muted">Les prix sont indiqués en FCFA. Une demande ne constitue pas une confirmation de paiement.</p>
- <div class="grid">${COURSES.map(c=>`
- <article class="card">
- <span class="badge">Formation SIKA ACADEMY</span>
- <h3>${esc(c.title)}</h3>
- <p>${esc(c.description)}</p>
- <p class="price">${money(c.price)}</p>
- <button onclick="requestCourse('${c.id}')">Demander l’accès</button>
- </article>`).join("")}</div>`;
-}
-
-function resourcesPage(){
- return `<h1>Ressources gratuites</h1>
- <p>Ces documents sont accessibles sans adhésion annuelle.</p>
- <div class="grid">${FREE_RESOURCES.map(r=>`
- <div class="card">
- <h3>${esc(r.title)}</h3><p>${esc(r.description)}</p>
- <a class="btn" href="${esc(r.file)}" target="_blank" rel="noopener">Ouvrir le PDF</a>
- </div>`).join("")}</div>`;
- }async function adminPage(){
- if(!currentUser||!adminMode){
-  return `<h1>Administration</h1>
-  <div class="error">Accès réservé à l’administrateur autorisé.</div>`;
- }
- return `<h1>Administration des apprenants</h1>
- <div class="warning">Vérifiez réellement chaque paiement avant d’accorder un accès. Ne validez jamais une demande sur la seule base d’une déclaration de paiement.</div>
- <div class="card">
- <h2>Demandes de formation</h2>
- <button onclick="loadAdminRequests()">Actualiser les demandes</button>
- <div id="adminRequests">Chargement…</div>
- </div>
- <div class="card">
- <h2>Adhésions annuelles</h2>
- <p>Activation manuelle après confirmation du paiement de 2 000 FCFA.</p>
- <div id="adminMemberships">Chargement…</div>
- </div>`;
-}
-
-async function loadAdminRequests(){
- const box=$("adminRequests");
- if(!box||!adminMode)return;
- const {data,error}=await db.from("training_requests")
-  .select("*").order("created_at",{ascending:false});
- if(error){
-  box.innerHTML=message(error.message,"error");
-  return;
- }
- if(!data.length){
-  box.innerHTML="<p>Aucune demande enregistrée.</p>";
-  return;
- }
- box.innerHTML=data.map(r=>`
- <div class="card">
- <strong>${esc(r.course_title)}</strong>
- <p class="small">Identifiant apprenant : ${esc(r.user_id)}</p>
- <p>Statut : <span class="badge">${esc(r.status)}</span></p>
- <p class="small">${new Date(r.created_at).toLocaleString("fr-FR")}</p>
- ${r.status==="pending"?`
- <button onclick="approveRequest('${esc(r.id)}','${esc(r.user_id)}','${esc(r.course_id)}','${esc(r.course_title)}')">Valider l’accès</button>
- <button class="secondary" onclick="rejectRequest('${esc(r.id)}')">Refuser</button>`:""}
- </div>`).join("");
-}
-
-async function approveRequest(requestId,userId,courseId,courseTitle){
- if(!adminMode)return;
- if(!confirm("Avez-vous vérifié et confirmé le paiement de cette formation ?"))return;
- const {error:enrollError}=await db.from("enrollments").upsert({
-  user_id:userId,
-  course_id:courseId,
-  course_title:courseTitle,
-  status:"active",
-  enrolled_at:new Date().toISOString()
- },{onConflict:"user_id,course_id"});
- if(enrollError){
-  alert("Erreur lors de l’activation : "+enrollError.message);
-  return;
- }
- const {error}=await db.from("training_requests")
-  .update({status:"approved",updated_at:new Date().toISOString()})
-  .eq("id",requestId);
- if(error){
-  alert("Accès créé, mais statut de la demande non actualisé : "+error.message);
-  return;
- }
- alert("Accès à la formation activé.");
- await loadAdminRequests();
-}
-
-async function rejectRequest(requestId){
- if(!adminMode)return;
- if(!confirm("Confirmer le refus de cette demande ?"))return;
- const {error}=await db.from("training_requests")
-  .update({status:"rejected",updated_at:new Date().toISOString()})
-  .eq("id",requestId);
- if(error){
-  alert(error.message);
-  return;
- }
- await loadAdminRequests();
-}
-
-async function loadAdminMemberships(){
- const box=$("adminMemberships");
- if(!box||!adminMode)return;
- const {data,error}=await db.from("memberships")
-  .select("*").order("created_at",{ascending:false});
- if(error){
-  box.innerHTML=message(error.message,"error");
-  return;
- }
- if(!data.length){
-  box.innerHTML="<p>Aucune adhésion enregistrée.</p>";
-  return;
- }
- box.innerHTML=data.map(m=>`
- <div class="card">
- <p>Apprenant : ${esc(m.user_id)}</p>
- <p>Statut : ${esc(m.status)}</p>
- <p>Montant : ${money(m.amount_fcfa)}</p>
- ${m.status!=="active"?`
- <button onclick="activateMembership('${esc(m.user_id)}')">Activer après paiement confirmé</button>`:""}
- </div>`).join("");
-}
-
-async function activateMembership(userId){
- if(!adminMode)return;
- if(!confirm("Confirmez-vous avoir reçu les 2 000 FCFA pour cette adhésion ?"))return;
- const start=new Date();
- const end=new Date(start);
- end.setFullYear(end.getFullYear()+1);
- const {error}=await db.from("memberships").insert({
-  user_id:userId,
-  status:"active",
-  start_date:start.toISOString().slice(0,10),
-  end_date:end.toISOString().slice(0,10),
-  amount_fcfa:2000,
-  activated_by:currentUser.id
- });
- if(error){
-  alert("Erreur : "+error.message);
-  return;
- }
- alert("Adhésion activée pour 12 mois.");
- await loadAdminMemberships();
-}
-
-async function contactPage(){
- return `<h1>Contact</h1>
- <div class="card">
- <h2>Une question ?</h2>
- <p>Notre équipe peut vous renseigner sur les formations, les inscriptions et les modalités de paiement.</p>
- <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent("Bonjour SIKA STUDIO PRO ACADEMY, je souhaite obtenir des renseignements.")}">Contacter SIKA sur WhatsApp</a>
- <p class="small">WhatsApp : +${WA}</p>
- </div>`;
-}
-
-async function render(){
- const route=(location.hash||"#accueil").slice(1);
- const app=$("app");
- try{
-  if(route==="catalogue"){
-   app.innerHTML=cataloguePage();
-  }else if(route==="ressources"){
-   app.innerHTML=resourcesPage();
-  }else if(route==="compte"){
-   app.innerHTML=accountPage();
-   if(currentUser)await loadAccountData();
-  }else if(route==="admin"){
-   app.innerHTML=await adminPage();
-   if(adminMode){
-    await Promise.all([loadAdminRequests(),loadAdminMemberships()]);
-   }
-  }else if(route==="contact"){
-   app.innerHTML=await contactPage();
-  }else{
-   app.innerHTML=homePage();
+const courses = [
+  {
+    id:"chatgpt-pratique",
+    title:"Maîtriser ChatGPT en pratique",
+    description:"Découvrez comment utiliser ChatGPT pour apprendre, travailler et développer vos projets.",
+    price:"Formation payante"
+  },
+  {
+    id:"communication-digitale",
+    title:"Communication digitale",
+    description:"Apprenez à mieux communiquer et à valoriser vos activités sur Internet.",
+    price:"Formation payante"
+  },
+  {
+    id:"entrepreneuriat",
+    title:"Entrepreneuriat et projets",
+    description:"Découvrez des méthodes pour structurer et faire progresser une activité.",
+    price:"Formation payante"
   }
- }catch(error){
-  app.innerHTML=message("Une erreur est survenue : "+error.message,"error");
- }
+];
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-window.addEventListener("hashchange",render);
+function showMessage(message, type="success") {
+  const box = document.getElementById("messageBox");
+  if (!box) {
+    alert(message);
+    return;
+  }
+  box.className = "notice " + type;
+  box.textContent = message;
+  box.classList.remove("hidden");
+}
 
-db.auth.onAuthStateChange(async()=>{
- await refreshUser();
- render();
-});
+function initializeSupabase() {
+  if (!SUPABASE_URL || !SUPABASE_KEY || !window.supabase) {
+    pageContent.innerHTML = `
+      <div class="card notice error">
+        La connexion à la base de données n'est pas configurée.
+        Vérifiez le fichier assets/supabase-config.js.
+      </div>`;
+    return;
+  }
 
-(async()=>{
- try{
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  db.auth.onAuthStateChange(() => {
+    setTimeout(async () => {
+      await refreshUser();
+      renderPage();
+    }, 0);
+  });
+
+  refreshUser().then(renderPage);
+}
+
+async function refreshUser() {
+  if (!db) return;
+
+  const {data,error} = await db.auth.getUser();
+
+  if (error || !data.user) {
+    currentUser = null;
+    currentProfile = null;
+    return;
+  }
+
+  currentUser = data.user;
+
+  const {data:profile,error:profileError} = await db
+    .from("profiles")
+    .select("*")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  currentProfile = profileError ? null : profile;
+}
+
+function isAdmin() {
+  return currentProfile?.role === "admin";
+}
+
+function renderPage() {
+  if (!db) return;
+
+  document.getElementById("adminNav")
+    .classList.toggle("hidden",!isAdmin());
+
+  const route = location.hash.replace("#","") || "accueil";
+
+  if (route === "catalogue") return cataloguePage();
+  if (route === "ressources") return resourcesPage();
+  if (route === "compte") return accountPage();
+  if (route === "admin" && isAdmin()) return adminPage();
+
+  homePage();
+}
+
+function homePage() {
+  pageContent.innerHTML = `
+    <section class="card">
+      <h2>Bienvenue à l'Académie</h2>
+      <p>SIKA STUDIO PRO ACADEMY vous accompagne dans le développement
+      de vos compétences grâce à des formations et des ressources pratiques.</p>
+      <a class="button" href="#catalogue">Voir les formations</a>
+      <a class="button secondary" href="#compte">Mon espace personnel</a>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Apprendre</h3>
+        <p>Accédez aux formations proposées par notre académie.</p>
+      </div>
+      <div class="card">
+        <h3>Progresser</h3>
+        <p>Retrouvez vos demandes et vos inscriptions dans votre compte.</p>
+      </div>
+      <div class="card">
+        <h3>Se développer</h3>
+        <p>Utilisez les ressources gratuites pour avancer à votre rythme.</p>
+      </div>
+    </section>`;
+}
+
+function cataloguePage() {
+  pageContent.innerHTML = `
+    <h2>Catalogue des formations</h2>
+    <p>Découvrez nos formations. La demande d'inscription ne vaut pas
+    confirmation de paiement ni accès automatique au cours.</p>
+    <div class="grid">
+      ${courses.map(course => `
+        <article class="card">
+          <h3>${escapeHTML(course.title)}</h3>
+          <p>${escapeHTML(course.description)}</p>
+          <span class="badge">${escapeHTML(course.price)}</span>
+          <p>
+            <button onclick="requestCourse('${course.id}')">
+              Demander cette formation
+            </button>
+          </p>
+        </article>
+      `).join("")}
+    </div>
+    <div id="messageBox" class="hidden"></div>`;
+}
+
+function resourcesPage() {
+  pageContent.innerHTML = `
+    <h2>Ressources gratuites</h2>
+    <p>Retrouvez ici des supports gratuits pour commencer à apprendre.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Guide de démarrage ChatGPT</h3>
+        <p>Un support pour découvrir les premières utilisations de ChatGPT.</p>
+        <a class="button" href="guide-demarrage-chatgpt-gratuit.pdf" target="_blank">
+          Consulter le guide
+        </a>
+      </div>
+      <div class="card">
+        <h3>5 idées de publications</h3>
+        <p>Une fiche pratique pour trouver des idées de contenus.</p>
+        <a class="button" href="fiche-5-idees-publications.pdf" target="_blank">
+          Consulter la fiche
+        </a>
+      </div>
+    </div>`;
+}function accountPage() {
+  if (!currentUser) {
+    pageContent.innerHTML = `
+      <h2>Mon espace personnel</h2>
+      <div class="grid">
+        <section class="card">
+          <h3>Créer un compte</h3>
+          <div id="signupMessage" class="hidden"></div>
+          <form id="signupForm">
+            <label>Nom complet</label>
+            <input name="full_name" required maxlength="100">
+
+            <label>Adresse e-mail</label>
+            <input name="email" type="email" required>
+
+            <label>Mot de passe</label>
+            <input name="password" type="password" minlength="6" required>
+
+            <button type="submit">Créer mon compte</button>
+          </form>
+          <p class="small">Après l'inscription, une confirmation par e-mail peut être nécessaire selon les réglages de la plateforme.</p>
+        </section>
+
+        <section class="card">
+          <h3>Se connecter</h3>
+          <div id="loginMessage" class="hidden"></div>
+          <form id="loginForm">
+            <label>Adresse e-mail</label>
+            <input name="email" type="email" required>
+
+            <label>Mot de passe</label>
+            <input name="password" type="password" required>
+
+            <button type="submit">Connexion</button>
+          </form>
+          <button class="secondary" onclick="resetPassword()">Mot de passe oublié ?</button>
+        </section>
+      </div>`;
+
+    document.getElementById("signupForm").addEventListener("submit",signup);
+    document.getElementById("loginForm").addEventListener("submit",login);
+    return;
+  }
+
+  pageContent.innerHTML = `
+    <h2>Mon espace personnel</h2>
+    <div id="accountMessage" class="hidden"></div>
+
+    <section class="card">
+      <h3>Informations personnelles</h3>
+      <form id="profileForm">
+        <label>Nom complet</label>
+        <input name="full_name" value="${escapeHTML(currentProfile?.full_name || "")}" required>
+
+        <label>Téléphone / WhatsApp</label>
+        <input name="phone" value="${escapeHTML(currentProfile?.phone || "")}">
+
+        <label>Pays</label>
+        <input name="country" value="${escapeHTML(currentProfile?.country || "Bénin")}">
+
+        <label>Département / Région</label>
+        <input name="department" value="${escapeHTML(currentProfile?.department || "")}">
+
+        <label>Commune / Ville</label>
+        <input name="Commune" value="${escapeHTML(currentProfile?.Commune || "")}">
+
+        <label>Arrondissement</label>
+        <input name="arrondissement" value="${escapeHTML(currentProfile?.arrondissement || "")}">
+
+        <label>Quartier</label>
+        <input name="neighborhood" value="${escapeHTML(currentProfile?.neighborhood || "")}">
+
+        <label>Adresse précise (facultatif)</label>
+        <textarea name="address_details">${escapeHTML(currentProfile?.address_details || "")}</textarea>
+
+        <button type="submit">Enregistrer mon profil</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Mon abonnement annuel facultatif</h3>
+      <p>Montant indicatif : 2 000 FCFA pour 12 mois.</p>
+      <p>L'abonnement annuel est facultatif et ne donne pas automatiquement accès aux formations payantes.</p>
+      <div id="membershipInfo">Chargement...</div>
+    </section>
+
+    <section class="card">
+      <h3>Mes demandes de formation</h3>
+      <div id="myRequests">Chargement...</div>
+    </section>
+
+    <section class="card">
+      <h3>Mes formations accessibles</h3>
+      <div id="myEnrollments">Chargement...</div>
+    </section>
+
+    <button class="secondary" onclick="logout()">Déconnexion</button>`;
+
+  document.getElementById("profileForm").addEventListener("submit",saveProfile);
+  loadAccountData();
+}
+
+async function signup(event) {
+  event.preventDefault();
+
+  const form = new FormData(event.target);
+  const full_name = form.get("full_name").trim();
+  const email = form.get("email").trim();
+  const password = form.get("password");
+
+  const message = document.getElementById("signupMessage");
+  message.className = "notice";
+  message.textContent = "Création du compte en cours...";
+  
+  const {data,error} = await db.auth.signUp({
+    email,
+    password,
+    options:{data:{full_name}}
+  });
+
+  if (error) {
+    message.className = "notice error";
+    message.textContent = error.message;
+    return;
+  }
+
+  message.className = "notice success";
+  message.textContent = data.session
+    ? "Votre compte a été créé. Vous pouvez accéder à votre espace."
+    : "Votre inscription est enregistrée. Consultez votre boîte e-mail pour confirmer votre adresse si cela est demandé.";
+
+  event.target.reset();
+}
+
+async function login(event) {
+  event.preventDefault();
+
+  const form = new FormData(event.target);
+  const email = form.get("email").trim();
+  const password = form.get("password");
+
+  const message = document.getElementById("loginMessage");
+  message.className = "notice";
+  message.textContent = "Connexion en cours...";
+
+  const {error} = await db.auth.signInWithPassword({email,password});
+
+  if (error) {
+    message.className = "notice error";
+    message.textContent = error.message;
+    return;
+  }
+
   await refreshUser();
-  render();
- }catch(error){
-  $("app").innerHTML=message("Connexion à la base de données impossible : "+error.message,"error");
- }
-})();
+  location.hash = "#compte";
+  renderPage();
+}
+
+async function resetPassword() {
+  const email = prompt("Saisissez votre adresse e-mail :");
+  if (!email) return;
+
+  const {error} = await db.auth.resetPasswordForEmail(email.trim(),{
+    redirectTo:location.origin + location.pathname + "#compte"
+  });
+
+  alert(error ? error.message : "Si cette adresse existe, un e-mail de réinitialisation sera envoyé.");
+}
+
+async function logout() {
+  const {error} = await db.auth.signOut();
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentProfile = null;
+  location.hash = "#compte";
+  renderPage();
+}
+
+async function saveProfile(event) {
+  event.preventDefault();
+
+  if (!currentUser) return;
+
+  const form = new FormData(event.target);
+
+  const updates = {
+    full_name:form.get("full_name").trim(),
+    phone:form.get("phone").trim(),
+    country:form.get("country").trim(),
+    department:form.get("department").trim(),
+    "Commune":form.get("Commune").trim(),
+    arrondissement:form.get("arrondissement").trim(),
+    neighborhood:form.get("neighborhood").trim(),
+    address_details:form.get("address_details").trim(),
+    updated_at:new Date().toISOString()
+  };
+
+  const {error} = await db
+    .from("profiles")
+    .update(updates)
+    .eq("id",currentUser.id);
+
+  if (error) {
+    showMessage(error.message,"error");
+    return;
+  }
+
+  await refreshUser();
+  showMessage("Votre profil a été mis à jour.");
+}
+
+async function loadAccountData() {
+  if (!currentUser) return;
+
+  const membershipBox = document.getElementById("membershipInfo");
+  const requestsBox = document.getElementById("myRequests");
+  const enrollmentsBox = document.getElementById("myEnrollments");
+
+  const {data:memberships,error:membershipError} = await db
+    .from("memberships")
+    .select("status,start_date,end_date,amount_fcfa")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false})
+    .limit(1);
+
+  if (membershipError) {
+    membershipBox.textContent = membershipError.message;
+  } else if (!memberships?.length) {
+    membershipBox.textContent = "Aucun abonnement enregistré.";
+  } else {
+    const m = memberships[0];
+    membershipBox.innerHTML = `
+      <p>Statut : <strong>${escapeHTML(m.status)}</strong></p>
+      <p>Début : ${escapeHTML(m.start_date || "Non défini")}</p>
+      <p>Fin : ${escapeHTML(m.end_date || "Non défini")}</p>
+      <p>Montant : ${escapeHTML(m.amount_fcfa)} FCFA</p>`;
+  }
+
+  const {data:requests,error:requestError} = await db
+    .from("training_requests")
+    .select("course_title,status,created_at")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if (requestError) {
+    requestsBox.textContent = requestError.message;
+  } else if (!requests?.length) {
+    requestsBox.textContent = "Vous n'avez pas encore envoyé de demande.";
+  } else {
+    requestsBox.innerHTML = requests.map(r => `
+      <div class="notice">
+        <strong>${escapeHTML(r.course_title)}</strong><br>
+        Statut : ${escapeHTML(r.status)}<br>
+        <span class="small">${escapeHTML(r.created_at)}</span>
+      </div>`).join("");
+  }
+
+  const {data:enrollments,error:enrollmentError} = await db
+    .from("enrollments")
+    .select("course_title,status,enrolled_at")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if (enrollmentError) {
+    enrollmentsBox.textContent = enrollmentError.message;
+  } else if (!enrollments?.length) {
+    enrollmentsBox.textContent = "Aucune formation ne vous a encore été ouverte.";
+  } else {
+    enrollmentsBox.innerHTML = enrollments.map(e => `
+      <div class="notice success">
+        <strong>${escapeHTML(e.course_title)}</strong><br>
+        Statut : ${escapeHTML(e.status)}<br>
+        Inscription : ${escapeHTML(e.enrolled_at || "Enregistrée")}
+      </div>`).join("");
+  }
+}
+
+async function requestCourse(courseId) {
+  if (!currentUser) {
+    alert("Veuillez créer un compte ou vous connecter avant de demander une formation.");
+    location.hash = "#compte";
+    return;
+  }
+
+  const course = courses.find(c => c.id === courseId);
+  if (!course) return;
+
+  const message = prompt("Votre message (facultatif) :") || "";
+
+  const {error} = await db.from("training_requests").insert({
+    user_id:currentUser.id,
+    course_id:course.id,
+    course_title:course.title,
+    message,
+    status:"pending"
+  });
+
+  if (error) {
+    alert("Impossible d'envoyer la demande : " + error.message);
+    return;
+  }
+
+  alert("Votre demande a été envoyée. L'équipe SIKA STUDIO PRO vous répondra après examen.");
+  location.hash = "#compte";
+  renderPage();
+ }function adminPage() {
+  if (!isAdmin()) {
+    pageContent.innerHTML = `
+      <div class="card notice error">
+        Accès réservé à l'administration.
+      </div>`;
+    return;
+  }
+
+  pageContent.innerHTML = `
+    <h2>Administration SIKA STUDIO PRO</h2>
+
+    <section class="card">
+      <h3>Demandes de formation</h3>
+      <div id="adminRequests">Chargement...</div>
+    </section>
+
+    <section class="card">
+      <h3>Gestion des abonnements</h3>
+      <p>Vérifiez les paiements avant d'activer un abonnement.</p>
+      <div id="adminMemberships">Chargement...</div>
+    </section>`;
+
+  loadAdminRequests();
+  loadAdminMemberships();
+}
+
+async function loadAdminRequests() {
+  const box = document.getElementById("adminRequests");
+  if (!box || !isAdmin()) return;
+
+  const {data,error} = await db
+    .from("training_requests")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    box.textContent = error.message;
+    return;
+  }
+
+  if (!data?.length) {
+    box.textContent = "Aucune demande pour le moment.";
+    return;
+  }
+
+  box.innerHTML = data.map(request => `
+    <div class="notice">
+      <strong>${escapeHTML(request.course_title)}</strong>
+      <p>Utilisateur : ${escapeHTML(request.user_id)}</p>
+      <p>Message : ${escapeHTML(request.message || "Aucun message")}</p>
+      <p>Statut : <strong>${escapeHTML(request.status)}</strong></p>
+      <p class="small">${escapeHTML(request.created_at)}</p>
+
+      ${request.status === "pending" ? `
+        <button onclick="approveRequest('${request.id}')">
+          Approuver
+        </button>
+        <button class="secondary" onclick="rejectRequest('${request.id}')">
+          Refuser
+        </button>
+      ` : ""}
+    </div>
+  `).join("");
+}
+
+async function approveRequest(requestId) {
+  if (!isAdmin()) return;
+
+  const confirmed = confirm(
+    "Confirmer l'approbation de cette demande et l'ouverture de l'accès à la formation ?"
+  );
+  if (!confirmed) return;
+
+  const {data:request,error:requestError} = await db
+    .from("training_requests")
+    .select("*")
+    .eq("id",requestId)
+    .single();
+
+  if (requestError || !request) {
+    alert("Demande introuvable : " + (requestError?.message || ""));
+    return;
+  }
+
+  const {error:enrollmentError} = await db
+    .from("enrollments")
+    .upsert({
+      user_id:request.user_id,
+      course_id:request.course_id,
+      course_title:request.course_title,
+      status:"active"
+    },{onConflict:"user_id,course_id"});
+
+  if (enrollmentError) {
+    alert("Erreur lors de l'ouverture de l'accès : " + enrollmentError.message);
+    return;
+  }
+
+  const {error:updateError} = await db
+    .from("training_requests")
+    .update({status:"approved",updated_at:new Date().toISOString()})
+    .eq("id",requestId);
+
+  if (updateError) {
+    alert("L'accès a été créé, mais la demande n'a pas pu être mise à jour : " + updateError.message);
+    return;
+  }
+
+  alert("Demande approuvée et accès à la formation ouvert.");
+  loadAdminRequests();
+}
+
+async function rejectRequest(requestId) {
+  if (!isAdmin()) return;
+
+  if (!confirm("Voulez-vous vraiment refuser cette demande ?")) return;
+
+  const {error} = await db
+    .from("training_requests")
+    .update({
+      status:"rejected",
+      updated_at:new Date().toISOString()
+    })
+    .eq("id",requestId);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert("Demande refusée.");
+  loadAdminRequests();
+}
+
+async function loadAdminMemberships() {
+  const box = document.getElementById("adminMemberships");
+  if (!box || !isAdmin()) return;
+
+  const {data,error} = await db
+    .from("memberships")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    box.textContent = error.message;
+    return;
+  }
+
+  if (!data?.length) {
+    box.textContent = "Aucun abonnement enregistré.";
+    return;
+  }
+
+  box.innerHTML = data.map(m => `
+    <div class="notice">
+      <p><strong>Utilisateur :</strong> ${escapeHTML(m.user_id)}</p>
+      <p><strong>Statut :</strong> ${escapeHTML(m.status)}</p>
+      <p><strong>Montant :</strong> ${escapeHTML(m.amount_fcfa)} FCFA</p>
+      <p><strong>Fin :</strong> ${escapeHTML(m.end_date || "Non définie")}</p>
+
+      ${m.status !== "active" ? `
+        <button onclick="activateMembership('${m.id}')">
+          Activer pour 12 mois
+        </button>
+      ` : ""}
+    </div>
+  `).join("");
+}
+
+async function activateMembership(membershipId) {
+  if (!isAdmin() || !currentUser) return;
+
+  if (!confirm("Confirmez-vous l'activation de cet abonnement pour 12 mois ? Vérifiez d'abord le paiement.")) {
+    return;
+  }
+
+  const start = new Date();
+  const end = new Date(start);
+  end.setFullYear(end.getFullYear() + 1);
+
+  const {error} = await db
+    .from("memberships")
+    .update({
+      status:"active",
+      start_date:start.toISOString().slice(0,10),
+      end_date:end.toISOString().slice(0,10),
+      amount_fcfa:2000,
+      activated_by:currentUser.id
+    })
+    .eq("id",membershipId);
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  alert("Abonnement activé pour 12 mois.");
+  loadAdminMemberships();
+}
+
+window.addEventListener("hashchange",renderPage);
+
+initializeSupabase();
 
 </script>
 </body>
