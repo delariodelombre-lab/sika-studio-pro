@@ -696,42 +696,64 @@ if (!paymentReference || !paymentReference.trim()) {
 }
 
 async function loadAdminRequests() {
-  const box = document.getElementById("adminRequests");
-  if (!box || !isAdmin()) return;
+const box = document.getElementById("adminRequests");
+if (!box || !isAdmin()) return;
 
-  const {data,error} = await db
-    .from("training_requests")
-    .select("*")
-    .order("created_at",{ascending:false});
+const {data,error} = await db
+.from("training_requests")
+.select("*")
+.order("created_at",{ascending:false});
 
-  if (error) {
-    box.textContent = error.message;
-    return;
-  }
+if (error) {
+box.textContent = error.message;
+return;
+}
 
-  if (!data?.length) {
-    box.textContent = "Aucune demande pour le moment.";
-    return;
-  }
+if (!data?.length) {
+box.textContent = "Aucune demande pour le moment.";
+return;
+}
 
-  box.innerHTML = data.map(request => `
-    <div class="notice">
-      <strong>${escapeHTML(request.course_title)}</strong>
-      <p>Utilisateur : ${escapeHTML(request.user_id)}</p>
-      <p>Message : ${escapeHTML(request.message || "Aucun message")}</p>
-      <p>Statut : <strong>${escapeHTML(request.status)}</strong></p>
-      <p class="small">${escapeHTML(request.created_at)}</p>
+box.innerHTML = data.map(request => `
+<div class="notice">
+<strong>${escapeHTML(request.course_title)}</strong>
 
-      ${request.status === "pending" ? `
-        <button onclick="approveRequest('${request.id}')">
-          Approuver
-        </button>
-        <button class="secondary" onclick="rejectRequest('${request.id}')">
-          Refuser
-        </button>
-      ` : ""}
-    </div>
-  `).join("");
+  <p>Utilisateur : ${escapeHTML(request.user_id)}</p>
+
+  <p>Message : ${escapeHTML(request.message || "Aucun message")}</p>
+
+  <p>Référence de paiement :
+    <strong>${escapeHTML(request.payment_reference || "Non renseignée")}</strong>
+  </p>
+
+  <p>Statut de la demande :
+    <strong>${escapeHTML(request.status)}</strong>
+  </p>
+
+  <p>Statut du paiement :
+    <strong>${escapeHTML(request.payment_status || "unverified")}</strong>
+  </p>
+
+  <p class="small">${escapeHTML(request.created_at)}</p>
+
+  ${request.status === "pending" && request.payment_status !== "confirmed" ? `
+    <button onclick="confirmTrainingPayment('${request.id}')">
+      Confirmer le paiement
+    </button>
+  ` : ""}
+
+  ${request.status === "pending" && request.payment_status === "confirmed" ? `
+    <button onclick="approveRequest('${request.id}')">
+      Approuver et ouvrir l'accès
+    </button>
+
+    <button class="secondary" onclick="rejectRequest('${request.id}')">
+      Refuser
+    </button>
+  ` : ""}
+</div>
+
+`).join("");
 }
 
 async function approveRequest(requestId) {
