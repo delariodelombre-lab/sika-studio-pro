@@ -645,12 +645,18 @@ async function requestCourse(courseId) {
   if (!course) return;
 
   const message = prompt("Votre message (facultatif) :") || "";
+const paymentReference = prompt("Entrez la référence de votre paiement :");
 
+if (!paymentReference || !paymentReference.trim()) {
+  alert("La référence de paiement est obligatoire.");
+  return;
+}
   const {error} = await db.from("training_requests").insert({
     user_id:currentUser.id,
     course_id:course.id,
     course_title:course.title,
     message,
+    payment_reference:paymentReference.trim(),
     status:"pending"
   });
 
